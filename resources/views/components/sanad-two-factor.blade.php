@@ -15,7 +15,7 @@
             @csrf
             <x-input-label for="code" :value="__('رمز التحقق')" />
             <x-text-input id="code" name="code" type="text" class="block mt-1 w-full" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required />
-            <x-input-error :messages="$errors->get('code')" class="mt-2" />
+            <x-input-error :messages="$errors->confirmTwoFactorAuthentication->get('code')" class="mt-2" />
             <x-primary-button class="mt-4">{{ __('تأكيد التفعيل') }}</x-primary-button>
         </form>
     @else

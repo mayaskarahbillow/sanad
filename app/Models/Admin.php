@@ -33,4 +33,14 @@ class Admin extends Authenticatable
             'super_admin' => 'boolean',
         ];
     }
+
+                public function projects(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+            {
+                return $this->belongsToMany(
+                    Project::class,
+                    'admin_project',
+                    'admin_id',
+                    'project_id'
+                )->withTimestamps();
+            }
 }

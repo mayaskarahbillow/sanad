@@ -65,10 +65,83 @@
                                 </a>
                             </li>
                         @endcan
+                      @can('project_categories.view')
+                        <li class="nav-item">
+                            <a href="{{ route('dashboard.project-categories.index') }}"
+                            class="nav-link {{ request()->routeIs('dashboard.project-categories.*') ? 'active' : '' }}">
+                                <span class="nav-icon" aria-hidden="true">▦</span>
+                                <p>{{ __('تصنيفات المشاريع') }}</p>
+                            </a>
+                        </li>
+                    @endcan
+
+                          @can('projects.view')
+                            <li class="nav-item">
+                                <a href="{{ route('dashboard.projects.index') }}"
+                                class="nav-link {{ request()->routeIs('dashboard.projects.*') ? 'active' : '' }}">
+                                    <span class="nav-icon" aria-hidden="true">▦</span>
+                                    <p>{{ __('المشاريع الإنسانية') }}</p>
+                                </a>
+                            </li>
+                        @endcan
+                                                @can('beneficiaries.view')
+                            <li class="nav-item">
+                                <a href="{{ route('dashboard.beneficiaries.index') }}"
+                                class="nav-link {{ request()->routeIs('dashboard.beneficiaries.*') ? 'active' : '' }}">
+                                    <span class="nav-icon" aria-hidden="true">♟</span>
+                                    <p>{{ __('إدارة المستفيدين') }}</p>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('aid_requests.view')
+                                <li class="nav-item">
+                                    <a href="{{ route('dashboard.aid-requests.index') }}"
+                                    class="nav-link {{ request()->routeIs('dashboard.aid-requests.*') ? 'active' : '' }}">
+                                        <span class="nav-icon" aria-hidden="true">▤</span>
+                                        <p>{{ __('طلبات المساعدات') }}</p>
+                                    </a>
+                                </li>
+                                                @endcan
+                                                @can('donors.view')
+                        <li class="nav-item">
+                            <a href="{{ route('dashboard.donors.index') }}"
+                            class="nav-link {{ request()->routeIs('dashboard.donors.*') ? 'active' : '' }}">
+
+                                <i class="nav-icon fas fa-hand-holding-heart"></i>
+
+                                <p>{{ __('إدارة المتبرعين') }}</p>
+
+                            </a>
+                        </li>
+                    @endcan
                         @can('roles.view')
                             <li class="nav-item">
                                 <a href="{{ route('dashboard.roles.index') }}" class="nav-link {{ request()->routeIs('dashboard.roles.index', 'dashboard.roles.create', 'dashboard.roles.edit') ? 'active' : '' }}">
                                     <span class="nav-icon" aria-hidden="true">♙</span><p>{{ __('الأدوار والصلاحيات') }}</p>
+                                </a>
+                            </li>
+                        @endcan
+                                                    @can('donations.view')
+                                <li class="nav-item">
+                                    <a href="{{ route('dashboard.donations.index') }}"
+                                    class="nav-link {{ request()->routeIs('dashboard.donations.*') ? 'active' : '' }}">
+
+                                        <i class="nav-icon fas fa-gift"></i>
+
+                                        <p>{{ __('إدارة التبرعات') }}</p>
+
+                                    </a>
+                                </li>
+                                                    @endcan
+                                                    @can('warehouses.view')
+                            <li class="nav-item">
+                                <a href="{{ route('dashboard.warehouses.index') }}"
+                                class="nav-link {{ request()->routeIs('dashboard.warehouses.*') ? 'active' : '' }}">
+
+                                    <i class="nav-icon fas fa-warehouse"></i>
+
+                                    <p>{{ __('إدارة المستودعات') }}</p>
+
                                 </a>
                             </li>
                         @endcan

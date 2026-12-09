@@ -19,6 +19,11 @@ return [
     'roles.delete' => 'حذف دور',
     'roles.assign' => 'توزيع الأدوار',
 
+   // Project Categories
+        'project_categories.view' => 'عرض تصنيفات المشاريع',
+        'project_categories.create' => 'إضافة تصنيف مشروع',
+        'project_categories.update' => 'تعديل تصنيف مشروع',
+        'project_categories.status' => 'تغيير حالة تصنيف المشروع',
     // Admins
     'admins.view' => 'عرض الموظفين',
     'admins.create' => 'إضافة موظف',
@@ -31,6 +36,11 @@ return [
     'projects.create' => 'إضافة مشروع',
     'projects.update' => 'تعديل مشروع',
     'projects.delete' => 'حذف مشروع',
+    'projects.status' => 'تغيير حالة المشروع',
+    // Project Assignments
+        'projects.assignments.view' => 'عرض توزيع الموظفين',
+        'projects.assignments.create' => 'توزيع الموظفين على المشاريع',
+        'projects.assignments.delete' => 'إلغاء توزيع الموظفين',
 
     // Project Categories
     'categories.view' => 'عرض التصنيفات',
@@ -43,6 +53,18 @@ return [
     'beneficiaries.create' => 'إضافة مستفيد',
     'beneficiaries.update' => 'تعديل مستفيد',
     'beneficiaries.delete' => 'حذف مستفيد',
+    'beneficiaries.status' => 'تغيير حالة المستفيد',
+    // Family Members
+'family_members.view' => 'عرض أفراد الأسرة',
+'family_members.create' => 'إضافة فرد للأسرة',
+'family_members.update' => 'تعديل بيانات فرد الأسرة',
+'family_members.delete' => 'حذف فرد من الأسرة',
+// Beneficiary Documents
+'documents.view' => 'عرض الوثائق',
+'documents.create' => 'رفع وثيقة',
+'documents.update' => 'تعديل بيانات الوثيقة',
+'documents.download' => 'تنزيل الوثيقة',
+'documents.delete' => 'حذف الوثيقة',
 
     // Aid Requests
     'aid_requests.view' => 'عرض طلبات المساعدة',
@@ -56,6 +78,7 @@ return [
     'donors.create' => 'إضافة متبرع',
     'donors.update' => 'تعديل متبرع',
     'donors.delete' => 'حذف متبرع',
+    'donors.status' => 'تغيير حالة المتبرع',
 
     // Donations
     'donations.view' => 'عرض التبرعات',
@@ -68,7 +91,7 @@ return [
     'warehouses.create' => 'إضافة مستودع',
     'warehouses.update' => 'تعديل مستودع',
     'warehouses.delete' => 'حذف مستودع',
-
+'warehouses.status' => 'تغيير حالة المستودع',
     // Inventory
     'inventory.view' => 'عرض المخزون',
     'inventory.manage' => 'إدارة المخزون',
