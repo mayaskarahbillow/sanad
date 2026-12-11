@@ -315,46 +315,9 @@ body.sanad-dashboard {
     color: #ffffff;
 }
 
-/* Solid action buttons */
+/* Action buttons: solid variants and table-only outline overrides */
 
-.sanad-dashboard .btn-info {
-    background: var(--aqua);
-    border-color: var(--aqua);
-    color: var(--olive-dark);
-}
-
-.sanad-dashboard .btn-info:hover {
-    background: var(--aqua-dark);
-    border-color: var(--aqua-dark);
-    color: #ffffff;
-}
-
-.sanad-dashboard .btn-warning {
-    background: var(--olive);
-    border-color: var(--olive);
-    color: #ffffff;
-}
-
-.sanad-dashboard .btn-warning:hover {
-    background: var(--olive-dark);
-    border-color: var(--olive-dark);
-    color: #ffffff;
-}
-
-.sanad-dashboard .btn-danger {
-    background: #C4454D;
-    border-color: #C4454D;
-    color: #ffffff;
-}
-
-.sanad-dashboard .btn-danger:hover {
-    background: #A9323A;
-    border-color: #A9323A;
-    color: #ffffff;
-}
-
-/* Table action buttons: intentionally override outline variants inside tables */
-
+.sanad-dashboard .btn-warning,
 .sanad-dashboard .table .btn-outline-primary,
 .sanad-dashboard .table .btn-outline-warning,
 .sanad-dashboard .table .btn-outline-secondary {
@@ -363,6 +326,7 @@ body.sanad-dashboard {
     color: #ffffff;
 }
 
+.sanad-dashboard .btn-warning:hover,
 .sanad-dashboard .table .btn-outline-primary:hover,
 .sanad-dashboard .table .btn-outline-warning:hover,
 .sanad-dashboard .table .btn-outline-secondary:hover {
@@ -371,24 +335,28 @@ body.sanad-dashboard {
     color: #ffffff;
 }
 
+.sanad-dashboard .btn-info,
 .sanad-dashboard .table .btn-outline-info {
     background: var(--aqua);
     border-color: var(--aqua);
     color: var(--olive-dark);
 }
 
+.sanad-dashboard .btn-info:hover,
 .sanad-dashboard .table .btn-outline-info:hover {
     background: var(--aqua-dark);
     border-color: var(--aqua-dark);
     color: #ffffff;
 }
 
+.sanad-dashboard .btn-danger,
 .sanad-dashboard .table .btn-outline-danger {
     background: #C4454D;
     border-color: #C4454D;
     color: #ffffff;
 }
 
+.sanad-dashboard .btn-danger:hover,
 .sanad-dashboard .table .btn-outline-danger:hover {
     background: #A9323A;
     border-color: #A9323A;
@@ -871,10 +839,8 @@ body.sanad-dashboard {
 .sanad-dashboard .wrapper {
     display: flex;
     flex-direction: column;
-
     height: 100vh;
     height: 100dvh;
-
     min-height: 0 !important;
     overflow: hidden !important;
 }
@@ -929,12 +895,9 @@ body.sanad-dashboard {
 .sanad-dashboard .main-sidebar > .sidebar {
     display: flex !important;
     flex-direction: column;
-
     flex: 1 1 0;
-
     height: auto !important;
     min-height: 0 !important;
-
     overflow: hidden !important;
 }
 
@@ -950,12 +913,9 @@ body.sanad-dashboard {
 .sanad-dashboard .sidebar > nav {
     flex: 1 1 0;
     min-height: 0;
-
     overflow-y: auto !important;
     overflow-x: hidden;
-
     overscroll-behavior-y: contain;
-
     padding-bottom: 12px;
 }
 
@@ -988,4 +948,68 @@ body.sanad-dashboard {
 .sanad-dashboard .content-wrapper::-webkit-scrollbar-thumb:hover,
 .sanad-dashboard .sidebar > nav::-webkit-scrollbar-thumb:hover {
     background: #647c43;
+}
+
+/* Light mode logo */
+
+html:not([data-theme="dark"]) .home-logo,
+html:not([data-theme="dark"]) .sanad-auth-logo {
+    content: url("../images/logo-sanad-light.png");
+}
+
+/* Password visibility toggle */
+
+.sanad-password-field {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.sanad-password-field > input {
+    width: 100%;
+    padding-inline-end: 44px !important;
+}
+
+.sanad-password-toggle {
+    position: absolute;
+    inset-inline-end: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--muted);
+    cursor: pointer;
+    z-index: 2;
+}
+
+.sanad-password-toggle:hover {
+    color: var(--primary);
+}
+
+.sanad-password-toggle:focus-visible {
+    outline: 2px solid var(--aqua-dark);
+    border-radius: 4px;
+}
+
+.sanad-password-field input::-ms-reveal {
+    display: none;
+}
+
+/* User login - Arabic input alignment */
+
+html[dir="rtl"] form[action$="/user/login"] input[type="email"],
+html[dir="rtl"] form[action$="/user/login"] .sanad-password-field > input {
+    text-align: right !important;
+}
+
+html[dir="rtl"] form[action$="/user/login"] .sanad-password-field > input {
+    padding-left: 44px !important;
+    padding-right: 12px !important;
 }

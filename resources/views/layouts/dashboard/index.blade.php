@@ -320,6 +320,7 @@
 <script src="{{ asset('dashboard/plugins/jquery/jquery.min.js') }}"></script>
 <script src="{{ asset('dashboard/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('dashboard/dist/js/adminlte.min.js') }}"></script>
+<script src="{{ asset('js/password-toggle.js') }}" defer></script>
 @stack('scripts')
 </body>
 </html>

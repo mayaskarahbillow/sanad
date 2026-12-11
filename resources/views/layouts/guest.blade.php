@@ -80,5 +80,6 @@
             <p class="sanad-auth-footer">SANAD &middot; {{ __('معًا لدعم العمل الإنساني') }}</p>
         </div>
     </main>
+    <script src="{{ asset('js/password-toggle.js') }}" defer></script>
 </body>
 </html>
