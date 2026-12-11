@@ -1,6 +1,6 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('تعديل بيانات فرد الأسرة'))
+@section('title', __('website.edit_family_member_details'))
 
 @section('content')
 
@@ -8,7 +8,7 @@
 
     <div class="card-header">
         <h3 class="card-title">
-            {{ __('تعديل بيانات فرد الأسرة') }}
+            {{ __('website.edit_family_member_details') }}
         </h3>
     </div>
 

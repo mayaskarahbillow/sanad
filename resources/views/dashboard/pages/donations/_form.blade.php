@@ -1,10 +1,10 @@
 <div class="row">
 
     <div class="col-md-6 mb-3">
-        <label>{{ __('المتبرع') }} *</label>
+        <label>{{ __('website.donor') }} *</label>
 
         <select name="donor_id" class="form-control" required>
-            <option value="">{{ __('اختر المتبرع') }}</option>
+            <option value="">{{ __('website.select_donor') }}</option>
 
             @foreach($donors as $donor)
                 <option value="{{ $donor->id }}"
@@ -20,15 +20,17 @@
     </div>
 
     <div class="col-md-6 mb-3">
-        <label>{{ __('المشروع') }}</label>
+        <label>{{ __('website.project') }}</label>
 
         <select name="project_id" class="form-control">
-            <option value="">{{ __('بدون مشروع') }}</option>
+            <option value="">{{ __('website.without_project') }}</option>
 
             @foreach($projects as $project)
                 <option value="{{ $project->id }}"
                     @selected(old('project_id', $donation->project_id ?? '') == $project->id)>
-                    {{ $project->name ?? $project->title ?? $project->id }}
+{{ app()->getLocale() === 'ar'
+    ? $project->name_ar
+    : $project->name_en }}
                 </option>
             @endforeach
         </select>
@@ -39,19 +41,19 @@
     </div>
 
     <div class="col-md-6 mb-3">
-        <label>{{ __('نوع التبرع') }} *</label>
+        <label>{{ __('website.donation_type') }} *</label>
 
         <select name="type" id="donation_type"
                 class="form-control" required>
 
             <option value="cash"
                 @selected(old('type', $donation->type ?? 'cash') === 'cash')>
-                {{ __('نقدي') }}
+                {{ __('website.cash') }}
             </option>
 
             <option value="in_kind"
                 @selected(old('type', $donation->type ?? '') === 'in_kind')>
-                {{ __('عيني') }}
+                {{ __('website.in_kind') }}
             </option>
 
         </select>
@@ -62,7 +64,7 @@
     </div>
 
     <div class="col-md-6 mb-3">
-        <label>{{ __('تاريخ التبرع') }} *</label>
+        <label>{{ __('website.donation_date') }} *</label>
 
         <input type="date"
                name="donation_date"
@@ -80,7 +82,7 @@
 <div id="cash_fields" class="row">
 
     <div class="col-md-6 mb-3">
-        <label>{{ __('المبلغ') }} *</label>
+        <label>{{ __('website.amount') }} *</label>
 
         <input type="number"
                name="amount"
@@ -95,7 +97,7 @@
     </div>
 
     <div class="col-md-6 mb-3">
-        <label>{{ __('العملة') }} *</label>
+        <label>{{ __('website.currency') }} *</label>
 
         <select name="currency" class="form-control">
             @foreach(['SYP', 'USD', 'EUR', 'TRY'] as $currency)
@@ -116,7 +118,7 @@
 <div id="kind_fields" class="row">
 
     <div class="col-md-4 mb-3">
-        <label>{{ __('اسم المادة') }} *</label>
+        <label>{{ __('website.item_name') }} *</label>
 
         <input type="text"
                name="item_name"
@@ -129,7 +131,7 @@
     </div>
 
     <div class="col-md-4 mb-3">
-        <label>{{ __('الكمية') }} *</label>
+        <label>{{ __('website.quantity') }} *</label>
 
         <input type="number"
                name="quantity"
@@ -144,7 +146,7 @@
     </div>
 
     <div class="col-md-4 mb-3">
-        <label>{{ __('الوحدة') }} *</label>
+        <label>{{ __('website.unit') }} *</label>
 
         <input type="text"
                name="unit"
@@ -159,7 +161,7 @@
 </div>
 
 <div class="mb-3">
-    <label>{{ __('الملاحظات') }}</label>
+    <label>{{ __('website.notes') }}</label>
 
     <textarea name="notes"
               class="form-control"

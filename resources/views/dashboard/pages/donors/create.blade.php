@@ -1,6 +1,6 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('إضافة متبرع'))
+@section('title', __('website.add_donor'))
 
 @section('content')
 
@@ -8,7 +8,7 @@
 
     <div class="card-header">
         <h3 class="card-title">
-            {{ __('إضافة متبرع') }}
+            {{ __('website.add_donor') }}
         </h3>
     </div>
 
@@ -24,7 +24,7 @@
             ])
 
             <button type="submit" class="btn btn-primary">
-                {{ __('حفظ') }}
+                {{ __('website.save') }}
             </button>
 
             <a href="{{ route('dashboard.donors.index') }}"

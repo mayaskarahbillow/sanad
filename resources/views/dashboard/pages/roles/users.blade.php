@@ -1,18 +1,18 @@
 
 @extends('layouts.dashboard.index')
 
-@section('title', __('توزيع الأدوار'))
+@section('title', __('website.assign_roles'))
 
 @section('content')
 
     <div class="sanad-role-assignment">
 
         <h1 class="sanad-assignment-title">
-            {{ __('توزيع الأدوار') }}
+            {{ __('website.assign_roles') }}
         </h1>
 
         <p class="text-muted mb-3">
-            {{ __('حددي الأدوار المسموحة لكل موظف. حسابات المدير الرئيسي مستثناة.') }}
+            {{ __('website.choose_roles_for_each_employee_super_administrator_accounts_are_exclud') }}
         </p>
 
         @include('dashboard.pages.roles._messages')
@@ -25,11 +25,11 @@
             <input class="form-control"
                    name="q"
                    value="{{ $q }}"
-                   placeholder="{{ __('البحث بالاسم أو البريد') }}"
-                   aria-label="{{ __('البحث بالاسم أو البريد') }}">
+                   placeholder="{{ __('website.search_by_name_or_email') }}"
+                   aria-label="{{ __('website.search_by_name_or_email') }}">
 
             <button class="btn btn-primary" type="submit">
-                {{ __('بحث') }}
+                {{ __('website.search_2') }}
             </button>
 
         </form>
@@ -40,7 +40,7 @@
                 <span class="sanad-page-note-icon">ℹ</span>
 
                 <span>
-                    {{ __('أنشئي دورًا أولًا حتى تتمكني من توزيعه على الموظفين.') }}
+                    {{ __('website.create_a_role_before_assigning_it_to_employees') }}
                 </span>
             </div>
         @endif
@@ -72,7 +72,7 @@
                         </div>
 
                         <span class="sanad-employee-status {{ $user->status === 'active' ? 'is-active' : 'is-inactive' }}">
-                            {{ $user->status === 'active' ? __('نشط') : __('غير نشط') }}
+                            {{ $user->status === 'active' ? __('website.active') : __('website.inactive') }}
                         </span>
 
                     </div>
@@ -115,7 +115,7 @@
 
                             <button class="btn btn-primary"
                                     type="submit">
-                                {{ __('حفظ الأدوار') }}
+                                {{ __('website.save_roles') }}
                             </button>
 
                         </div>
@@ -129,7 +129,7 @@
 
             <div class="card">
                 <div class="card-body text-muted text-center">
-                    {{ __('لا يوجد موظفون مطابقون.') }}
+                    {{ __('website.no_matching_employees') }}
                 </div>
             </div>
 

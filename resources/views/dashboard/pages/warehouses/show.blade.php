@@ -1,13 +1,13 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('تفاصيل المستودع'))
+@section('title', __('website.warehouse_details'))
 
 @section('content')
 
 <div class="card">
 
     <div class="card-header">
-        <h3 class="card-title">{{ __('تفاصيل المستودع') }}</h3>
+        <h3 class="card-title">{{ __('website.warehouse_details') }}</h3>
     </div>
 
     <div class="card-body">
@@ -17,38 +17,38 @@
             <table class="table table-bordered">
 
                 <tr>
-                    <th>{{ __('اسم المستودع') }}</th>
+                    <th>{{ __('website.warehouse_name') }}</th>
                     <td>{{ $warehouse->name }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('موقع المستودع') }}</th>
+                    <th>{{ __('website.warehouse_location') }}</th>
                     <td>{{ $warehouse->location }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('مسؤول المستودع') }}</th>
+                    <th>{{ __('website.warehouse_manager') }}</th>
                     <td>{{ $warehouse->manager_name ?? '-' }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('رقم الهاتف') }}</th>
+                    <th>{{ __('website.phone_number') }}</th>
                     <td>{{ $warehouse->phone ?? '-' }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('الملاحظات') }}</th>
+                    <th>{{ __('website.notes') }}</th>
                     <td>{{ $warehouse->notes ?? '-' }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('الحالة') }}</th>
+                    <th>{{ __('website.status') }}</th>
                     <td>
                         <span class="badge {{ $warehouse->is_active ? 'badge-success' : 'badge-secondary' }}">
 
                             {{ $warehouse->is_active
-                                ? __('فعال')
-                                : __('غير فعال') }}
+                                ? __('website.active_2')
+                                : __('website.inactive_2') }}
 
                         </span>
                     </td>
@@ -72,7 +72,7 @@
 
             <a href="{{ route('dashboard.warehouses.edit', $warehouse) }}"
                class="btn btn-warning">
-                {{ __('تعديل') }}
+                {{ __('website.edit') }}
             </a>
 
         @endcan

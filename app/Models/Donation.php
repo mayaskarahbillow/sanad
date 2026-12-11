@@ -34,4 +34,9 @@ class Donation extends Model
     {
         return $this->belongsTo(Project::class);
     }
+
+    public function stockMovement()
+{
+    return $this->hasOne(StockMovement::class);
+}
 }

@@ -1,13 +1,13 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('توزيع الموظفين'))
+@section('title', __('website.assign_employees'))
 
 @section('content')
 
 <div class="card">
     <div class="card-header">
         <h3 class="card-title">
-            {{ __('توزيع الموظفين على المشروع') }}
+            {{ __('website.assign_employees_to_the_project') }}
         </h3>
     </div>
 
@@ -35,7 +35,7 @@
 
         @can('projects.assignments.create')
 
-            <h5>{{ __('إضافة موظفين للمشروع') }}</h5>
+            <h5>{{ __('website.assign_employees_to_the_project_2') }}</h5>
 
             @if($availableAdmins->isNotEmpty())
 
@@ -68,14 +68,14 @@
 
                     <button type="submit"
                             class="btn btn-primary">
-                        {{ __('حفظ التوزيع') }}
+                        {{ __('website.save_assignments') }}
                     </button>
 
                 </form>
 
             @else
                 <p class="text-muted">
-                    {{ __('لا يوجد موظفون متاحون للتوزيع') }}
+                    {{ __('website.no_employees_available_for_assignment') }}
                 </p>
             @endif
 
@@ -83,7 +83,7 @@
 
         @endcan
 
-        <h5>{{ __('الموظفون الموزعون على المشروع') }}</h5>
+        <h5>{{ __('website.employees_assigned_to_the_project') }}</h5>
 
         <div class="table-responsive">
 
@@ -91,10 +91,10 @@
 
                 <thead>
                     <tr>
-                        <th>{{ __('اسم الموظف') }}</th>
-                        <th>{{ __('الحالة') }}</th>
-                        <th>{{ __('تاريخ التوزيع') }}</th>
-                        <th>{{ __('الإجراءات') }}</th>
+                        <th>{{ __('website.employee_name') }}</th>
+                        <th>{{ __('website.status') }}</th>
+                        <th>{{ __('website.assignment_date') }}</th>
+                        <th>{{ __('website.actions') }}</th>
                     </tr>
                 </thead>
 
@@ -107,8 +107,8 @@
 
                             <td>
                                 {{ $admin->status === 'active'
-                                    ? __('فعال')
-                                    : __('غير فعال') }}
+                                    ? __('website.active_2')
+                                    : __('website.inactive_2') }}
                             </td>
 
                             <td>
@@ -127,10 +127,10 @@
 
                                         <button type="submit"
                                                 class="btn btn-danger btn-sm"
-                                                data-confirm="{{ __('هل أنت متأكد من إلغاء التوزيع؟') }}"
+                                                data-confirm="{{ __('website.are_you_sure_you_want_to_unassign_this_employee') }}"
                                                 onclick="return confirm(this.dataset.confirm)">
 
-                                            {{ __('إلغاء التوزيع') }}
+                                            {{ __('website.unassign') }}
 
                                         </button>
 
@@ -145,7 +145,7 @@
 
                         <tr>
                             <td colspan="4" class="text-center">
-                                {{ __('لا يوجد موظفون موزعون على هذا المشروع') }}
+                                {{ __('website.no_employees_assigned_to_this_project') }}
                             </td>
                         </tr>
 
@@ -160,7 +160,7 @@
         <a href="{{ route('dashboard.projects.index') }}"
            class="btn btn-secondary">
 
-            {{ __('العودة إلى المشاريع') }}
+            {{ __('website.back_to_projects') }}
 
         </a>
 

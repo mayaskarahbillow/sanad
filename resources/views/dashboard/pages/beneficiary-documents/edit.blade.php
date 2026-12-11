@@ -1,6 +1,6 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('تعديل بيانات الوثيقة'))
+@section('title', __('website.edit_document_details'))
 
 @section('content')
 
@@ -8,7 +8,7 @@
 
     <div class="card-header">
         <h3 class="card-title">
-            {{ __('تعديل بيانات الوثيقة') }}
+            {{ __('website.edit_document_details') }}
         </h3>
     </div>
 
@@ -34,7 +34,7 @@
 
             <div class="form-group mb-3">
 
-                <label>{{ __('عنوان الوثيقة') }}</label>
+                <label>{{ __('website.document_title') }}</label>
 
                 <input type="text"
                        name="title"
@@ -47,17 +47,17 @@
 
             <div class="form-group mb-3">
 
-                <label>{{ __('نوع الوثيقة') }}</label>
+                <label>{{ __('website.document_type') }}</label>
 
                 <select name="document_type"
                         class="form-control" required>
 
                     @foreach([
                         'identity' => __('وثيقة هوية'),
-                        'family_record' => __('دفتر عائلة'),
+                        'family_record' => __('website.family_register'),
                         'medical' => __('وثيقة طبية'),
-                        'proof_of_residence' => __('إثبات إقامة'),
-                        'other' => __('أخرى'),
+                        'proof_of_residence' => __('website.proof_of_residence'),
+                        'other' => __('website.other'),
                     ] as $value => $label)
 
                         <option value="{{ $value }}"
@@ -73,7 +73,7 @@
 
             <div class="form-group mb-3">
 
-                <label>{{ __('اسم الملف الحالي') }}</label>
+                <label>{{ __('website.current_file_name') }}</label>
 
                 <p class="form-control">
                     {{ $document->original_name }}
@@ -83,7 +83,7 @@
 
             <div class="form-group mb-3">
 
-                <label>{{ __('الملاحظات') }}</label>
+                <label>{{ __('website.notes') }}</label>
 
                 <textarea name="notes"
                           class="form-control"
@@ -94,12 +94,12 @@
 
             <button type="submit"
                     class="btn btn-primary">
-                {{ __('حفظ التعديلات') }}
+                {{ __('website.save_changes') }}
             </button>
 
             <a href="{{ route('dashboard.beneficiaries.documents.index', $beneficiary) }}"
                class="btn btn-secondary">
-                {{ __('إلغاء') }}
+                {{ __('website.cancel') }}
             </a>
 
         </form>

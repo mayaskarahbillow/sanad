@@ -1,9 +1,9 @@
 @php
     $priorityLabels = [
-        'low' => __('منخفضة'),
-        'normal' => __('عادية'),
-        'high' => __('عالية'),
-        'urgent' => __('عاجلة'),
+        'low' => __('website.low'),
+        'normal' => __('website.normal'),
+        'high' => __('website.high'),
+        'urgent' => __('website.urgent'),
     ];
 @endphp
 
@@ -19,13 +19,13 @@
 
 <div class="form-group mb-3">
 
-    <label>{{ __('المستفيد') }}</label>
+    <label>{{ __('website.beneficiary') }}</label>
 
     <select name="beneficiary_id"
             class="form-control" required>
 
         <option value="">
-            {{ __('اختر المستفيد') }}
+            {{ __('website.select_a_beneficiary') }}
         </option>
 
         @foreach($beneficiaries as $beneficiary)
@@ -43,13 +43,13 @@
 
 <div class="form-group mb-3">
 
-    <label>{{ __('المشروع') }}</label>
+    <label>{{ __('website.project') }}</label>
 
     <select name="project_id"
             class="form-control" required>
 
         <option value="">
-            {{ __('اختر المشروع') }}
+            {{ __('website.select_a_project') }}
         </option>
 
         @foreach($projects as $project)
@@ -71,7 +71,7 @@
 
 <div class="form-group mb-3">
 
-    <label>{{ __('عنوان الطلب') }}</label>
+    <label>{{ __('website.request_title') }}</label>
 
     <input type="text"
            name="title"
@@ -84,7 +84,7 @@
 
 <div class="form-group mb-3">
 
-    <label>{{ __('تفاصيل المساعدة المطلوبة') }}</label>
+    <label>{{ __('website.details_of_requested_assistance') }}</label>
 
     <textarea name="description"
               class="form-control"
@@ -96,7 +96,7 @@
 
 <div class="form-group mb-3">
 
-    <label>{{ __('تاريخ الطلب') }}</label>
+    <label>{{ __('website.request_date') }}</label>
 
     <input type="date"
            name="request_date"
@@ -109,7 +109,7 @@
 
 <div class="form-group mb-3">
 
-    <label>{{ __('الأولوية') }}</label>
+    <label>{{ __('website.priority') }}</label>
 
     <select name="priority"
             class="form-control" required>
@@ -129,7 +129,7 @@
 
 <div class="form-group mb-3">
 
-    <label>{{ __('الملاحظات') }}</label>
+    <label>{{ __('website.notes') }}</label>
 
     <textarea name="notes"
               class="form-control"
@@ -139,10 +139,10 @@
 </div>
 
 <button type="submit" class="btn btn-primary">
-    {{ __('حفظ') }}
+    {{ __('website.save') }}
 </button>
 
 <a href="{{ route('dashboard.aid-requests.index') }}"
    class="btn btn-secondary">
-    {{ __('إلغاء') }}
+    {{ __('website.cancel') }}
 </a>

@@ -20,6 +20,7 @@ class AidRequest extends Model
         'rejection_reason',
         'reviewed_at',
         'notes',
+        'submitted_by_user_id',
     ];
 
     protected $casts = [
@@ -46,4 +47,18 @@ class AidRequest extends Model
     {
         return $this->belongsTo(Admin::class, 'reviewed_by');
     }
+
+    public function distribution()
+{
+    return $this->hasOne(Distribution::class);
+}
+
+public function submittedByUser(): BelongsTo
+{
+    return $this->belongsTo(
+        User::class,
+        'submitted_by_user_id'
+    );
+}
+
 }

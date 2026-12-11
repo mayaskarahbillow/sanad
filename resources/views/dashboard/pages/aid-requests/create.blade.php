@@ -1,6 +1,6 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('إضافة طلب مساعدة'))
+@section('title', __('website.add_aid_request'))
 
 @section('content')
 
@@ -8,7 +8,7 @@
 
     <div class="card-header">
         <h3 class="card-title">
-            {{ __('إضافة طلب مساعدة') }}
+            {{ __('website.add_aid_request') }}
         </h3>
     </div>
 

@@ -16,6 +16,11 @@ use App\Http\Controllers\Dashboard\AidRequestController;
 use App\Http\Controllers\Dashboard\DonorController;
 use App\Http\Controllers\Dashboard\DonationController;
 use App\Http\Controllers\Dashboard\WarehouseController;
+use App\Http\Controllers\Dashboard\InventoryItemController;
+use App\Http\Controllers\Dashboard\WarehouseStockController;
+use App\Http\Controllers\Dashboard\StockMovementController;
+use App\Http\Controllers\Dashboard\DistributionController;
+use App\Http\Controllers\Dashboard\ReportController;
 
 Route::group([
     'prefix' => 'admin/dashboard',
@@ -227,7 +232,66 @@ Route::resource('donations', DonationController::class)
                             'edit',
                             'update',
                         ]);
+    // Inventory Items
+Route::patch(
+    'inventory-items/{inventoryItem}/status',
+    [InventoryItemController::class, 'updateStatus']
+)->name('inventory-items.status');
 
+Route::resource(
+    'inventory-items',
+    InventoryItemController::class
+)->parameters([
+    'inventory-items' => 'inventoryItem',
+])->only([
+    'index',
+    'create',
+    'store',
+    'show',
+    'edit',
+    'update',
+]);
+
+// Warehouse Stocks
+Route::get(
+    'warehouse-stocks',
+    [WarehouseStockController::class, 'index']
+)->name('warehouse-stocks.index');
+
+// Stock Movements
+Route::resource(
+    'stock-movements',
+    StockMovementController::class
+)->only([
+    'index',
+    'create',
+    'store',
+]);
+
+// Aid Distributions
+Route::resource(
+    'distributions',
+    DistributionController::class
+)->only([
+    'index',
+    'create',
+    'store',
+    'show',
+    'edit',
+    'update',
+]);
+
+// Reports
+Route::get('reports', [ReportController::class, 'index'])
+    ->name('reports.index');
+
+Route::get('reports/export', [ReportController::class, 'export'])
+    ->name('reports.export');
+
+Route::post(
+    'beneficiaries/{beneficiary}/link-user',
+    [BeneficiaryController::class, 'linkUser']
+)->name('beneficiaries.link-user');
         });
 
 });

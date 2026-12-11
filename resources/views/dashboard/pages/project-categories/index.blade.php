@@ -1,22 +1,22 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('تصنيفات المشاريع'))
+@section('title', __('website.project_categories'))
 
 @section('content')
     <div class="d-flex flex-wrap align-items-center justify-content-between mb-4" style="gap:12px;">
         <div>
             <h1 class="h3 font-weight-bold mb-1">
-                {{ __('تصنيفات المشاريع') }}
+                {{ __('website.project_categories') }}
             </h1>
             <p class="text-muted mb-0">
-                {{ __('إدارة تصنيفات المشاريع في سند') }}
+                {{ __('website.manage_project_categories_in_sanad') }}
             </p>
         </div>
 
         @can('project_categories.create')
             <a class="btn btn-primary"
                href="{{ route('dashboard.project-categories.create') }}">
-                + {{ __('إضافة تصنيف') }}
+                + {{ __('website.add_category') }}
             </a>
         @endcan
     </div>
@@ -31,32 +31,32 @@
                   class="row align-items-end mb-3">
 
                 <div class="col-md-5 mb-2">
-                    <label for="q">{{ __('البحث') }}</label>
+                    <label for="q">{{ __('website.search') }}</label>
                     <input id="q"
                            name="q"
                            class="form-control"
                            value="{{ $q }}"
-                           placeholder="{{ __('اسم التصنيف') }}">
+                           placeholder="{{ __('website.category_name') }}">
                 </div>
 
                 <div class="col-md-3 mb-2">
-                    <label for="status">{{ __('الحالة') }}</label>
+                    <label for="status">{{ __('website.status') }}</label>
                     <select id="status"
                             name="status"
                             class="form-control">
 
                         <option value="">
-                            {{ __('الكل') }}
+                            {{ __('website.all') }}
                         </option>
 
                         <option value="active"
                             @selected($status === 'active')>
-                            {{ __('نشط') }}
+                            {{ __('website.active') }}
                         </option>
 
                         <option value="inactive"
                             @selected($status === 'inactive')>
-                            {{ __('غير نشط') }}
+                            {{ __('website.inactive') }}
                         </option>
 
                     </select>
@@ -64,12 +64,12 @@
 
                 <div class="col-md-4 mb-2">
                     <button class="btn btn-primary" type="submit">
-                        {{ __('بحث') }}
+                        {{ __('website.search_2') }}
                     </button>
 
                     <a class="btn btn-outline-primary"
                        href="{{ route('dashboard.project-categories.index') }}">
-                        {{ __('إلغاء الفلتر') }}
+                        {{ __('website.clear_filter') }}
                     </a>
                 </div>
             </form>
@@ -78,11 +78,11 @@
                 <table class="table table-hover" style="text-align:start;">
                     <thead>
                         <tr>
-                            <th>{{ __('الاسم بالعربية') }}</th>
-                            <th>{{ __('الاسم بالإنكليزية') }}</th>
-                            <th>{{ __('الوصف') }}</th>
-                            <th>{{ __('الحالة') }}</th>
-                            <th>{{ __('الإجراءات') }}</th>
+                            <th>{{ __('website.name_in_arabic') }}</th>
+                            <th>{{ __('website.name_in_english') }}</th>
+                            <th>{{ __('website.description') }}</th>
+                            <th>{{ __('website.status') }}</th>
+                            <th>{{ __('website.actions') }}</th>
                         </tr>
                     </thead>
 
@@ -101,7 +101,7 @@
 
                                 <td>
                                     <span class="badge {{ $category->is_active ? 'badge-success' : 'badge-secondary' }}">
-                                        {{ $category->is_active ? __('نشط') : __('غير نشط') }}
+                                        {{ $category->is_active ? __('website.active') : __('website.inactive') }}
                                     </span>
                                 </td>
 
@@ -111,7 +111,7 @@
                                         @can('project_categories.update')
                                             <a class="btn btn-sm btn-outline-primary"
                                                href="{{ route('dashboard.project-categories.edit', $category) }}">
-                                                {{ __('تعديل') }}
+                                                {{ __('website.edit') }}
                                             </a>
                                         @endcan
 
@@ -130,7 +130,7 @@
 
                                                 <button type="submit"
                                                         class="btn btn-sm {{ $category->is_active ? 'btn-outline-danger' : 'btn-outline-primary' }}">
-                                                    {{ $category->is_active ? __('تعطيل') : __('تفعيل') }}
+                                                    {{ $category->is_active ? __('website.deactivate') : __('website.activate') }}
                                                 </button>
 
                                             </form>
@@ -143,7 +143,7 @@
                             <tr>
                                 <td colspan="5"
                                     class="text-center text-muted py-4">
-                                    {{ __('لا توجد نتائج.') }}
+                                    {{ __('website.no_results') }}
                                 </td>
                             </tr>
                         @endforelse

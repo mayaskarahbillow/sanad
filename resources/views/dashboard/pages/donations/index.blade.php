@@ -1,6 +1,6 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('إدارة التبرعات'))
+@section('title', __('website.donation_management'))
 
 @section('content')
 
@@ -8,12 +8,12 @@
 
     <div class="card-header">
 
-        <h3 class="card-title">{{ __('إدارة التبرعات') }}</h3>
+        <h3 class="card-title">{{ __('website.donation_management') }}</h3>
 
         @can('donations.create')
             <a href="{{ route('dashboard.donations.create') }}"
                class="btn btn-primary">
-                {{ __('إضافة تبرع') }}
+                {{ __('website.add_donation') }}
             </a>
         @endcan
 
@@ -32,7 +32,7 @@
                        name="q"
                        class="form-control"
                        value="{{ request('q') }}"
-                       placeholder="{{ __('البحث عن تبرع') }}">
+                       placeholder="{{ __('website.search_donations') }}">
             </div>
 
             <div class="col-md-4 mb-2">
@@ -40,17 +40,17 @@
                 <select name="type" class="form-control">
 
                     <option value="">
-                        {{ __('جميع الأنواع') }}
+                        {{ __('website.all_types') }}
                     </option>
 
                     <option value="cash"
                         @selected(request('type') === 'cash')>
-                        {{ __('نقدي') }}
+                        {{ __('website.cash') }}
                     </option>
 
                     <option value="in_kind"
                         @selected(request('type') === 'in_kind')>
-                        {{ __('عيني') }}
+                        {{ __('website.in_kind') }}
                     </option>
 
                 </select>
@@ -60,12 +60,12 @@
             <div class="col-md-3 mb-2">
 
                 <button class="btn btn-primary" type="submit">
-                    {{ __('بحث') }}
+                    {{ __('website.search_2') }}
                 </button>
 
                 <a href="{{ route('dashboard.donations.index') }}"
                    class="btn btn-secondary">
-                    {{ __('إعادة ضبط') }}
+                    {{ __('website.reset') }}
                 </a>
 
             </div>
@@ -79,12 +79,12 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>{{ __('المتبرع') }}</th>
-                        <th>{{ __('المشروع') }}</th>
-                        <th>{{ __('نوع التبرع') }}</th>
-                        <th>{{ __('قيمة التبرع') }}</th>
-                        <th>{{ __('تاريخ التبرع') }}</th>
-                        <th>{{ __('الإجراءات') }}</th>
+                        <th>{{ __('website.donor') }}</th>
+                        <th>{{ __('website.project') }}</th>
+                        <th>{{ __('website.donation_type') }}</th>
+                        <th>{{ __('website.donation_value') }}</th>
+                        <th>{{ __('website.donation_date') }}</th>
+                        <th>{{ __('website.actions') }}</th>
                     </tr>
                 </thead>
 
@@ -99,17 +99,17 @@
                             <td>{{ $donation->donor?->name ?? '-' }}</td>
 
                             <td>
-                                {{ $donation->project?->name
-                                    ?? $donation->project?->title
-                                    ?? '-' }}
+                                {{ (app()->getLocale() === 'ar'
+    ? $donation->project?->name_ar
+    : $donation->project?->name_en) ?? '-' }}
                             </td>
 
                             <td>
                                 <span class="badge {{ $donation->type === 'cash' ? 'badge-success' : 'badge-info' }}">
 
                                     {{ $donation->type === 'cash'
-                                        ? __('نقدي')
-                                        : __('عيني') }}
+                                        ? __('website.cash')
+                                        : __('website.in_kind') }}
 
                                 </span>
                             </td>
@@ -142,7 +142,7 @@
 
                                     <a href="{{ route('dashboard.donations.show', $donation) }}"
                                        class="btn btn-info btn-sm">
-                                        {{ __('عرض') }}
+                                        {{ __('website.view') }}
                                     </a>
 
                                 @endcan
@@ -151,7 +151,7 @@
 
                                     <a href="{{ route('dashboard.donations.edit', $donation) }}"
                                        class="btn btn-warning btn-sm">
-                                        {{ __('تعديل') }}
+                                        {{ __('website.edit') }}
                                     </a>
 
                                 @endcan
@@ -164,7 +164,7 @@
 
                         <tr>
                             <td colspan="7" class="text-center">
-                                {{ __('لا توجد تبرعات') }}
+                                {{ __('website.no_donations_found') }}
                             </td>
                         </tr>
 

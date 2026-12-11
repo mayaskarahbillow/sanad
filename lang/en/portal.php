@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'services' => 'Humanitarian Services',
+    'projects' => 'Humanitarian Projects',
+    'apply' => 'Apply for Aid',
+    'requests' => 'My Requests',
+    'project' => 'Project',
+    'select_project' => 'Select a project',
+    'title' => 'Request Title',
+    'description' => 'Request Details',
+    'submit' => 'Submit Request',
+    'sent' => 'Aid request submitted successfully.',
+    'date' => 'Date',
+    'status' => 'Status',
+    'pending' => 'Pending',
+    'approved' => 'Approved',
+    'rejected' => 'Rejected',
+    'empty' => 'No records available.',
+    'link_required' => 'Please contact the administration to link and activate your beneficiary account.',
+    'link_account' => 'Link User Account',
+    'email' => 'User Email',
+    'linked' => 'Account linked successfully.',
+    'already_linked' => 'The account or beneficiary is already linked.',
+    'beneficiary_locked' => 'The beneficiary of a user-submitted request cannot be changed.',
+];

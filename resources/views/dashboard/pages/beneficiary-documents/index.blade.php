@@ -1,16 +1,16 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('إدارة الوثائق'))
+@section('title', __('website.manage_documents'))
 
 @section('content')
 
 @php
     $documentTypes = [
         'identity' => __('وثيقة هوية'),
-        'family_record' => __('دفتر عائلة'),
+        'family_record' => __('website.family_register'),
         'medical' => __('وثيقة طبية'),
-        'proof_of_residence' => __('إثبات إقامة'),
-        'other' => __('أخرى'),
+        'proof_of_residence' => __('website.proof_of_residence'),
+        'other' => __('website.other'),
     ];
 @endphp
 
@@ -18,13 +18,13 @@
 
     <div class="card-header">
         <h3 class="card-title">
-            {{ __('إدارة الوثائق') }}
+            {{ __('website.manage_documents') }}
         </h3>
 
         @can('documents.create')
             <a href="{{ route('dashboard.beneficiaries.documents.create', $beneficiary) }}"
                class="btn btn-primary">
-                {{ __('رفع وثيقة') }}
+                {{ __('website.upload_document') }}
             </a>
         @endcan
     </div>
@@ -34,7 +34,7 @@
         @include('dashboard.pages.roles._messages')
 
         <h4>
-            {{ __('المستفيد') }}:
+            {{ __('website.beneficiary') }}:
             {{ $beneficiary->full_name }}
         </h4>
 
@@ -44,13 +44,13 @@
 
                 <thead>
                     <tr>
-                        <th>{{ __('عنوان الوثيقة') }}</th>
-                        <th>{{ __('نوع الوثيقة') }}</th>
-                        <th>{{ __('حجم الملف') }}</th>
-                        <th>{{ __('رفع بواسطة') }}</th>
-                        <th>{{ __('تاريخ الرفع') }}</th>
-                        <th>{{ __('الملاحظات') }}</th>
-                        <th>{{ __('الإجراءات') }}</th>
+                        <th>{{ __('website.document_title') }}</th>
+                        <th>{{ __('website.document_type') }}</th>
+                        <th>{{ __('website.file_size') }}</th>
+                        <th>{{ __('website.uploaded_by') }}</th>
+                        <th>{{ __('website.upload_date') }}</th>
+                        <th>{{ __('website.notes') }}</th>
+                        <th>{{ __('website.actions') }}</th>
                     </tr>
                 </thead>
 
@@ -62,7 +62,7 @@
                             <td>{{ $document->title }}</td>
 
                             <td>
-                                {{ $documentTypes[$document->document_type] ?? __('أخرى') }}
+                                {{ $documentTypes[$document->document_type] ?? __('website.other') }}
                             </td>
 
                             <td>
@@ -87,14 +87,14 @@
                                 @can('documents.download')
                                     <a href="{{ route('dashboard.beneficiaries.documents.download', [$beneficiary, $document]) }}"
                                        class="btn btn-info btn-sm mb-1">
-                                        {{ __('تنزيل') }}
+                                        {{ __('website.download') }}
                                     </a>
                                 @endcan
 
                                 @can('documents.update')
                                     <a href="{{ route('dashboard.beneficiaries.documents.edit', [$beneficiary, $document]) }}"
                                        class="btn btn-warning btn-sm mb-1">
-                                        {{ __('تعديل') }}
+                                        {{ __('website.edit') }}
                                     </a>
                                 @endcan
 
@@ -108,9 +108,9 @@
 
                                         <button type="submit"
                                                 class="btn btn-danger btn-sm mb-1"
-                                                data-confirm="{{ __('هل أنت متأكد من حذف الوثيقة؟') }}"
+                                                data-confirm="{{ __('website.are_you_sure_you_want_to_delete_this_document') }}"
                                                 onclick="return confirm(this.dataset.confirm)">
-                                            {{ __('حذف') }}
+                                            {{ __('website.delete') }}
                                         </button>
 
                                     </form>
@@ -123,7 +123,7 @@
 
                         <tr>
                             <td colspan="7" class="text-center">
-                                {{ __('لا توجد وثائق مسجلة') }}
+                                {{ __('website.no_documents_registered') }}
                             </td>
                         </tr>
 
@@ -139,7 +139,7 @@
 
         <a href="{{ route('dashboard.beneficiaries.show', $beneficiary) }}"
            class="btn btn-secondary mt-3">
-            {{ __('العودة إلى تفاصيل المستفيد') }}
+            {{ __('website.back_to_beneficiary_details') }}
         </a>
 
     </div>

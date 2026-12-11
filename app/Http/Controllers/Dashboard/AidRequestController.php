@@ -109,7 +109,7 @@ class AidRequestController extends Controller
 
         return redirect()
             ->route('dashboard.aid-requests.index')
-            ->with('success', __('تم إضافة طلب المساعدة بنجاح.'));
+            ->with('success', __('website.aid_request_added_successfully'));
     }
 
     public function show(AidRequest $aidRequest)
@@ -137,7 +137,7 @@ class AidRequestController extends Controller
         if ($aidRequest->status !== 'pending') {
             return redirect()
                 ->route('dashboard.aid-requests.show', $aidRequest)
-                ->with('error', __('لا يمكن تعديل طلب تم اتخاذ قرار بشأنه.'));
+                ->with('error', __('website.a_request_cannot_be_edited_after_a_decision_has_been_made'));
         }
 
         $beneficiaries = Beneficiary::where('is_active', true)
@@ -175,13 +175,20 @@ class AidRequestController extends Controller
                 ->findOrFail($aidRequest->id);
 
             $this->ensurePending($record);
-
+if (
+    $record->submitted_by_user_id !== null &&
+    (int) $record->beneficiary_id !== (int) $data['beneficiary_id']
+) {
+    throw ValidationException::withMessages([
+        'beneficiary_id' => __('portal.beneficiary_locked'),
+    ]);
+}
             $record->update($data);
         });
 
         return redirect()
             ->route('dashboard.aid-requests.show', $aidRequest)
-            ->with('success', __('تم تعديل طلب المساعدة بنجاح.'));
+            ->with('success', __('website.aid_request_updated_successfully'));
     }
 
     public function approve(AidRequest $aidRequest)
@@ -193,7 +200,7 @@ class AidRequestController extends Controller
 
         return redirect()
             ->route('dashboard.aid-requests.show', $aidRequest)
-            ->with('success', __('تم قبول طلب المساعدة بنجاح.'));
+            ->with('success', __('website.aid_request_approved_successfully'));
     }
 
     public function reject(
@@ -219,7 +226,7 @@ class AidRequestController extends Controller
 
         return redirect()
             ->route('dashboard.aid-requests.show', $aidRequest)
-            ->with('success', __('تم رفض طلب المساعدة بنجاح.'));
+            ->with('success', __('website.aid_request_rejected_successfully'));
     }
 
     private function review(
@@ -250,7 +257,7 @@ class AidRequestController extends Controller
     {
         if ($aidRequest->status !== 'pending') {
             throw ValidationException::withMessages([
-                'status' => __('تم اتخاذ قرار بشأن هذا الطلب مسبقاً.'),
+                'status' => __('website.a_decision_has_already_been_made_on_this_request'),
             ]);
         }
     }

@@ -7,6 +7,9 @@ use App\Models\Beneficiary;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class BeneficiaryController extends Controller
 {
@@ -61,7 +64,7 @@ class BeneficiaryController extends Controller
 
         return redirect()
             ->route('dashboard.beneficiaries.index')
-            ->with('success', __('تم إضافة المستفيد بنجاح.'));
+            ->with('success', __('website.beneficiary_added_successfully'));
     }
 
     public function show(Beneficiary $beneficiary)
@@ -96,7 +99,7 @@ class BeneficiaryController extends Controller
 
         return redirect()
             ->route('dashboard.beneficiaries.index')
-            ->with('success', __('تم تعديل بيانات المستفيد بنجاح.'));
+            ->with('success', __('website.beneficiary_details_updated_successfully'));
     }
 
     public function updateStatus(
@@ -113,7 +116,7 @@ class BeneficiaryController extends Controller
 
         return back()->with(
             'success',
-            __('تم تغيير حالة المستفيد بنجاح.')
+            __('website.beneficiary_status_updated_successfully')
         );
     }
 
@@ -172,4 +175,37 @@ class BeneficiaryController extends Controller
             ],
         ]);
     }
+    public function linkUser(
+    Request $request,
+    Beneficiary $beneficiary
+) {
+    Gate::authorize('beneficiaries.update');
+
+    $data = $request->validate([
+        'email' => ['required', 'email', 'exists:users,email'],
+    ]);
+
+    DB::transaction(function () use ($data, $beneficiary) {
+        $user = User::where('email', $data['email'])
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        $record = Beneficiary::lockForUpdate()
+            ->findOrFail($beneficiary->id);
+
+        if (
+            $record->user_id !== null ||
+            Beneficiary::where('user_id', $user->id)->exists()
+        ) {
+            throw ValidationException::withMessages([
+                'email' => __('portal.already_linked'),
+            ]);
+        }
+
+        $record->user_id = $user->id;
+        $record->save();
+    }, 3);
+
+    return back()->with('success', __('portal.linked'));
+}
 }

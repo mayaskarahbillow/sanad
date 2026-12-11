@@ -9,6 +9,8 @@ use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class DonationController extends Controller
 {
@@ -71,7 +73,7 @@ class DonationController extends Controller
 
         return redirect()
             ->route('dashboard.donations.index')
-            ->with('success', __('تم إضافة التبرع بنجاح.'));
+            ->with('success', __('website.donation_added_successfully'));
     }
 
     public function show(Donation $donation)
@@ -100,17 +102,31 @@ class DonationController extends Controller
     }
 
     public function update(Request $request, Donation $donation)
-    {
-        Gate::authorize('donations.update');
+{
+    Gate::authorize('donations.update');
 
-        $donation->update(
-            $this->validatedData($request)
-        );
+    $data = $this->validatedData($request);
 
-        return redirect()
-            ->route('dashboard.donations.index')
-            ->with('success', __('تم تعديل التبرع بنجاح.'));
-    }
+    DB::transaction(function () use ($donation, $data) {
+
+        $lockedDonation = Donation::query()
+            ->lockForUpdate()
+            ->findOrFail($donation->id);
+
+        if ($lockedDonation->stockMovement()->exists()) {
+            throw ValidationException::withMessages([
+                'type' => __('website.a_donation_already_received_into_inventory_cannot_be_modified'),
+            ]);
+        }
+
+        $lockedDonation->update($data);
+
+    });
+
+    return redirect()
+        ->route('dashboard.donations.index')
+        ->with('success', __('website.donation_updated_successfully'));
+}
 
     private function validatedData(Request $request): array
     {

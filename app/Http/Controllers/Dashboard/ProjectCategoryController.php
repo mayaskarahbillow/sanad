@@ -69,7 +69,7 @@ class ProjectCategoryController extends Controller
 
         return redirect()
             ->route('dashboard.project-categories.index')
-            ->with('success', __('تم إضافة تصنيف المشروع بنجاح.'));
+            ->with('success', __('website.project_category_added_successfully'));
     }
 
     public function edit(ProjectCategory $projectCategory)
@@ -100,7 +100,7 @@ class ProjectCategoryController extends Controller
 
         return redirect()
             ->route('dashboard.project-categories.index')
-            ->with('success', __('تم تعديل تصنيف المشروع بنجاح.'));
+            ->with('success', __('website.project_category_updated_successfully'));
     }
 
     public function updateStatus(
@@ -117,6 +117,6 @@ class ProjectCategoryController extends Controller
 
         return redirect()
             ->route('dashboard.project-categories.index')
-            ->with('success', __('تم تحديث حالة التصنيف بنجاح.'));
+            ->with('success', __('website.category_status_updated_successfully'));
     }
 }

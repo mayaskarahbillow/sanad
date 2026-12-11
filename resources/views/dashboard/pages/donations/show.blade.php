@@ -1,13 +1,13 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('تفاصيل التبرع'))
+@section('title', __('website.donation_details'))
 
 @section('content')
 
 <div class="card">
 
     <div class="card-header">
-        <h3 class="card-title">{{ __('تفاصيل التبرع') }}</h3>
+        <h3 class="card-title">{{ __('website.donation_details') }}</h3>
     </div>
 
     <div class="card-body">
@@ -17,68 +17,68 @@
             <table class="table table-bordered">
 
                 <tr>
-                    <th>{{ __('المتبرع') }}</th>
+                    <th>{{ __('website.donor') }}</th>
                     <td>{{ $donation->donor?->name ?? '-' }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('المشروع') }}</th>
+                    <th>{{ __('website.project') }}</th>
                     <td>
-                        {{ $donation->project?->name
-                            ?? $donation->project?->title
-                            ?? '-' }}
+                        {{ (app()->getLocale() === 'ar'
+    ? $donation->project?->name_ar
+    : $donation->project?->name_en) ?? '-' }}
                     </td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('نوع التبرع') }}</th>
+                    <th>{{ __('website.donation_type') }}</th>
                     <td>
                         {{ $donation->type === 'cash'
-                            ? __('نقدي')
-                            : __('عيني') }}
+                            ? __('website.cash')
+                            : __('website.in_kind') }}
                     </td>
                 </tr>
 
                 @if($donation->type === 'cash')
 
                     <tr>
-                        <th>{{ __('المبلغ') }}</th>
+                        <th>{{ __('website.amount') }}</th>
                         <td>{{ $donation->amount }}</td>
                     </tr>
 
                     <tr>
-                        <th>{{ __('العملة') }}</th>
+                        <th>{{ __('website.currency') }}</th>
                         <td>{{ $donation->currency }}</td>
                     </tr>
 
                 @else
 
                     <tr>
-                        <th>{{ __('اسم المادة') }}</th>
+                        <th>{{ __('website.item_name') }}</th>
                         <td>{{ $donation->item_name }}</td>
                     </tr>
 
                     <tr>
-                        <th>{{ __('الكمية') }}</th>
+                        <th>{{ __('website.quantity') }}</th>
                         <td>{{ $donation->quantity }}</td>
                     </tr>
 
                     <tr>
-                        <th>{{ __('الوحدة') }}</th>
+                        <th>{{ __('website.unit') }}</th>
                         <td>{{ $donation->unit }}</td>
                     </tr>
 
                 @endif
 
                 <tr>
-                    <th>{{ __('تاريخ التبرع') }}</th>
+                    <th>{{ __('website.donation_date') }}</th>
                     <td>
                         {{ $donation->donation_date?->format('Y-m-d') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('الملاحظات') }}</th>
+                    <th>{{ __('website.notes') }}</th>
                     <td>{{ $donation->notes ?? '-' }}</td>
                 </tr>
 
@@ -90,7 +90,7 @@
 
             <a href="{{ route('dashboard.donations.edit', $donation) }}"
                class="btn btn-warning">
-                {{ __('تعديل') }}
+                {{ __('website.edit') }}
             </a>
 
         @endcan

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', __('لوحة التحكم')) | SANAD</title>
+    <title>@yield('title', __('website.dashboard')) | SANAD</title>
     <script src="{{ asset('js/sanad-theme.js') }}"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
     <link rel="stylesheet" href="{{ asset('dashboard/dist/css/adminlte.min.css') }}">
@@ -20,14 +20,14 @@
 <body class="hold-transition sidebar-mini sanad-dashboard">
 <div class="wrapper">
     <nav class="main-header navbar navbar-expand">
-        <button class="nav-link btn btn-link" type="button" data-widget="pushmenu" aria-label="{{ __('القائمة') }}">☰</button>
-        <span class="nav-link d-none d-sm-inline">{{ $isAdmin ? __('لوحة الإدارة') : __('لوحة المستخدم') }}</span>
+        <button class="nav-link btn btn-link" type="button" data-widget="pushmenu" aria-label="{{ __('website.menu') }}">☰</button>
+        <span class="nav-link d-none d-sm-inline">{{ $isAdmin ? __('website.administration') : __('website.user_dashboard') }}</span>
         <div class="d-flex align-items-center" style="margin-inline-start: auto; gap: 10px;">
             <x-sanad-language />
-            <button type="button" class="sanad-theme-button" data-theme-toggle data-light-label="{{ __('☀ الوضع النهاري') }}" data-dark-label="{{ __('☾ الوضع الليلي') }}">{{ __('الوضع الليلي') }}</button>
+            <button type="button" class="sanad-theme-button" data-theme-toggle data-light-label="{{ __('website.light_mode') }}" data-dark-label="{{ __('website.dark_mode') }}">{{ __('website.dark_mode_2') }}</button>
             <form method="POST" action="{{ route('logout') }}" class="m-0">
                 @csrf
-                <button type="submit" class="btn btn-sm btn-outline-primary">{{ __('تسجيل الخروج') }}</button>
+                <button type="submit" class="btn btn-sm btn-outline-primary">{{ __('website.log_out') }}</button>
             </form>
         </div>
     </nav>
@@ -48,127 +48,264 @@
         <div class="sidebar">
             <div class="p-3" style="color:#e5eee4;">
                 <strong>{{ $account->name }}</strong>
-                <div class="small">{{ $isAdmin ? __('حساب إداري') : __('حساب مستخدم') }}</div>
+                <div class="small">{{ $isAdmin ? __('website.staff_account') : __('website.user_account') }}</div>
             </div>
             <nav class="mt-2">
-                <ul class="nav nav-pills nav-sidebar flex-column" role="menu">
-                    <li class="nav-item">
-                        <a href="{{ route($dashboardRoute) }}" class="nav-link {{ request()->routeIs($dashboardRoute) ? 'active' : '' }}">
-                            <span class="nav-icon" aria-hidden="true">⌂</span><p>{{ __('الرئيسية') }}</p>
-                        </a>
-                    </li>
-                    @if($isAdmin)
-                        @can('admins.view')
-                            <li class="nav-item">
-                                <a href="{{ route('dashboard.admins.index') }}" class="nav-link {{ request()->routeIs('dashboard.admins.*') ? 'active' : '' }}">
-                                    <span class="nav-icon" aria-hidden="true">♟</span><p>{{ __('الموظفون') }}</p>
-                                </a>
-                            </li>
-                        @endcan
-                      @can('project_categories.view')
-                        <li class="nav-item">
-                            <a href="{{ route('dashboard.project-categories.index') }}"
-                            class="nav-link {{ request()->routeIs('dashboard.project-categories.*') ? 'active' : '' }}">
-                                <span class="nav-icon" aria-hidden="true">▦</span>
-                                <p>{{ __('تصنيفات المشاريع') }}</p>
-                            </a>
-                        </li>
-                    @endcan
+    <ul class="nav nav-pills nav-sidebar flex-column" role="menu">
 
-                          @can('projects.view')
-                            <li class="nav-item">
-                                <a href="{{ route('dashboard.projects.index') }}"
-                                class="nav-link {{ request()->routeIs('dashboard.projects.*') ? 'active' : '' }}">
-                                    <span class="nav-icon" aria-hidden="true">▦</span>
-                                    <p>{{ __('المشاريع الإنسانية') }}</p>
-                                </a>
-                            </li>
-                        @endcan
-                                                @can('beneficiaries.view')
-                            <li class="nav-item">
-                                <a href="{{ route('dashboard.beneficiaries.index') }}"
-                                class="nav-link {{ request()->routeIs('dashboard.beneficiaries.*') ? 'active' : '' }}">
-                                    <span class="nav-icon" aria-hidden="true">♟</span>
-                                    <p>{{ __('إدارة المستفيدين') }}</p>
-                                </a>
-                            </li>
-                        @endcan
-                        @can('aid_requests.view')
-                                <li class="nav-item">
-                                    <a href="{{ route('dashboard.aid-requests.index') }}"
-                                    class="nav-link {{ request()->routeIs('dashboard.aid-requests.*') ? 'active' : '' }}">
-                                        <span class="nav-icon" aria-hidden="true">▤</span>
-                                        <p>{{ __('طلبات المساعدات') }}</p>
-                                    </a>
-                                </li>
-                                                @endcan
-                                                @can('donors.view')
-                        <li class="nav-item">
-                            <a href="{{ route('dashboard.donors.index') }}"
-                            class="nav-link {{ request()->routeIs('dashboard.donors.*') ? 'active' : '' }}">
+        <li class="sanad-nav-heading">
+            {{ __('website.sidebar_general') }}
+        </li>
 
-                                <i class="nav-icon fas fa-hand-holding-heart"></i>
+        <li class="nav-item">
+            <a href="{{ route($dashboardRoute) }}"
+               class="nav-link {{ request()->routeIs($dashboardRoute) ? 'active' : '' }}">
+                <span class="nav-icon" aria-hidden="true">⌂</span>
+                <p>{{ __('website.home') }}</p>
+            </a>
+        </li>
 
-                                <p>{{ __('إدارة المتبرعين') }}</p>
+        @if($isAdmin)
 
-                            </a>
-                        </li>
-                    @endcan
-                        @can('roles.view')
-                            <li class="nav-item">
-                                <a href="{{ route('dashboard.roles.index') }}" class="nav-link {{ request()->routeIs('dashboard.roles.index', 'dashboard.roles.create', 'dashboard.roles.edit') ? 'active' : '' }}">
-                                    <span class="nav-icon" aria-hidden="true">♙</span><p>{{ __('الأدوار والصلاحيات') }}</p>
-                                </a>
-                            </li>
-                        @endcan
-                                                    @can('donations.view')
-                                <li class="nav-item">
-                                    <a href="{{ route('dashboard.donations.index') }}"
-                                    class="nav-link {{ request()->routeIs('dashboard.donations.*') ? 'active' : '' }}">
+            @php
+                $groups = [
+                    [
+                        'title' => 'website.sidebar_projects',
+                        'links' => [
+                            [
+                                'project_categories.view',
+                                'dashboard.project-categories.index',
+                                ['dashboard.project-categories.*'],
+                                '▦',
+                                'website.project_categories',
+                            ],
+                            [
+                                'projects.view',
+                                'dashboard.projects.index',
+                                ['dashboard.projects.*'],
+                                '▦',
+                                'website.humanitarian_projects',
+                            ],
+                            [
+                                'beneficiaries.view',
+                                'dashboard.beneficiaries.index',
+                                ['dashboard.beneficiaries.*'],
+                                '♟',
+                                'website.manage_beneficiaries',
+                            ],
+                            [
+                                'aid_requests.view',
+                                'dashboard.aid-requests.index',
+                                ['dashboard.aid-requests.*'],
+                                '▤',
+                                'website.aid_requests',
+                            ],
+                        ],
+                    ],
+                    [
+                        'title' => 'website.sidebar_donations',
+                        'links' => [
+                            [
+                                'donors.view',
+                                'dashboard.donors.index',
+                                ['dashboard.donors.*'],
+                                '♙',
+                                'website.donor_management',
+                            ],
+                            [
+                                'donations.view',
+                                'dashboard.donations.index',
+                                ['dashboard.donations.*'],
+                                '◇',
+                                'website.donation_management',
+                            ],
+                        ],
+                    ],
+                    [
+                        'title' => 'website.sidebar_inventory',
+                        'links' => [
+                            [
+                                'warehouses.view',
+                                'dashboard.warehouses.index',
+                                ['dashboard.warehouses.*'],
+                                '▣',
+                                'website.warehouse_management',
+                            ],
+                            [
+                                'inventory.view',
+                                'dashboard.inventory-items.index',
+                                ['dashboard.inventory-items.*'],
+                                '▦',
+                                'website.inventory_items',
+                            ],
+                            [
+                                'inventory.view',
+                                'dashboard.warehouse-stocks.index',
+                                ['dashboard.warehouse-stocks.*'],
+                                '▤',
+                                'website.warehouse_stock_balances',
+                            ],
+                            [
+                                'inventory.view',
+                                'dashboard.stock-movements.index',
+                                ['dashboard.stock-movements.*'],
+                                '⇄',
+                                'website.stock_movement_history',
+                            ],
+                            [
+                                'distributions.view',
+                                'dashboard.distributions.index',
+                                ['dashboard.distributions.*'],
+                                '♡',
+                                'website.aid_distribution',
 
-                                        <i class="nav-icon fas fa-gift"></i>
+                            ],
+                        ],
+                    ],
+                    [
+                        'title' => 'website.sidebar_reports',
+                        'links' => [
+                            [
+                                'reports.view',
+                                'dashboard.reports.index',
+                                ['dashboard.reports.*'],
+                                '▥',
+                                'website.reports',
 
-                                        <p>{{ __('إدارة التبرعات') }}</p>
+                            ],
+                            [
+                                'logs.view',
+                                'dashboard.logs.index',
+                                ['dashboard.logs.*'],
+                                '☷',
+                                'activity.title',
+                            ],
+                        ],
+                    ],
+                    [
+                        'title' => 'website.sidebar_administration',
+                        'links' => [
+                            [
+                                'admins.view',
+                                'dashboard.admins.index',
+                                ['dashboard.admins.*'],
+                                '♟',
+                                'website.staff',
+                            ],
+                            [
+                                'roles.view',
+                                'dashboard.roles.index',
+                                [
+                                    'dashboard.roles.index',
+                                    'dashboard.roles.create',
+                                    'dashboard.roles.edit',
+                                ],
+                                '♙',
+                                'website.roles_and_permissions',
+                            ],
+                            [
+                                'roles.assign',
+                                'dashboard.roles.users.index',
+                                ['dashboard.roles.users.*'],
+                                '☷',
+                                'website.assign_roles',
 
-                                    </a>
-                                </li>
-                                                    @endcan
-                                                    @can('warehouses.view')
-                            <li class="nav-item">
-                                <a href="{{ route('dashboard.warehouses.index') }}"
-                                class="nav-link {{ request()->routeIs('dashboard.warehouses.*') ? 'active' : '' }}">
+                            ],
+                        ],
+                    ],
+                ];
 
-                                    <i class="nav-icon fas fa-warehouse"></i>
+            @endphp
 
-                                    <p>{{ __('إدارة المستودعات') }}</p>
+            @foreach($groups as $group)
 
-                                </a>
-                            </li>
-                        @endcan
-                        @if($account->super_admin)
-                            @can('roles.assign')
-                                <li class="nav-item">
-                                    <a href="{{ route('dashboard.roles.users.index') }}" class="nav-link {{ request()->routeIs('dashboard.roles.users.*') ? 'active' : '' }}">
-                                        <span class="nav-icon" aria-hidden="true">☷</span><p>{{ __('توزيع الأدوار') }}</p>
-                                    </a>
-                                </li>
-                            @endcan
-                        @endif
-                        @can('logs.view')
-                            <li class="nav-item">
-                                <a href="{{ route('dashboard.logs.index') }}" class="nav-link {{ request()->routeIs('dashboard.logs.*') ? 'active' : '' }}">
-                                    <span class="nav-icon" aria-hidden="true">☷</span><p>{{ __('activity.title') }}</p>
-                                </a>
-                            </li>
-                        @endcan
+                @php
+                    $visibleLinks = [];
+                @endphp
+
+                @foreach($group['links'] as $link)
+                    @if(!($link[5] ?? false) || $account->super_admin)
+                        @canAbility($link[0])
+                            @php
+                                $visibleLinks[] = $link;
+                            @endphp
+                        @endcanAbility
                     @endif
-                    <li class="nav-item">
-                        <a href="{{ route($securityRoute) }}" class="nav-link {{ request()->routeIs($securityRoute) ? 'active' : '' }}">
-                            <span class="nav-icon" aria-hidden="true">⚿</span><p>{{ __('أمان الحساب') }}</p>
-                        </a>
+                @endforeach
+
+                @if(count($visibleLinks) > 0)
+
+                    <li class="sanad-nav-heading">
+                        {{ __($group['title']) }}
                     </li>
-                </ul>
-            </nav>
+
+                    @foreach($visibleLinks as $link)
+
+                        <li class="nav-item">
+                            <a href="{{ route($link[1]) }}"
+                               class="nav-link {{ request()->routeIs(...$link[2]) ? 'active' : '' }}">
+
+                                <span class="nav-icon" aria-hidden="true">
+                                    {{ $link[3] }}
+                                </span>
+
+                                <p>{{ __($link[4]) }}</p>
+
+                            </a>
+                        </li>
+
+                    @endforeach
+
+                @endif
+
+            @endforeach
+
+        @endif
+@if(!$isAdmin)
+
+    <li class="sanad-nav-heading">
+        {{ __('portal.services') }}
+    </li>
+
+    <li class="nav-item">
+        <a href="{{ route('user.projects') }}"
+           class="nav-link {{ request()->routeIs('user.projects') ? 'active' : '' }}">
+            <span class="nav-icon">▦</span>
+            <p>{{ __('portal.projects') }}</p>
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a href="{{ route('user.aid-requests.create') }}"
+           class="nav-link {{ request()->routeIs('user.aid-requests.create') ? 'active' : '' }}">
+            <span class="nav-icon">＋</span>
+            <p>{{ __('portal.apply') }}</p>
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a href="{{ route('user.aid-requests.index') }}"
+           class="nav-link {{ request()->routeIs('user.aid-requests.index') ? 'active' : '' }}">
+            <span class="nav-icon">▤</span>
+            <p>{{ __('portal.requests') }}</p>
+        </a>
+    </li>
+
+@endif
+        <li class="sanad-nav-heading">
+            {{ __('website.sidebar_account') }}
+        </li>
+
+        <li class="nav-item">
+            <a href="{{ route($securityRoute) }}"
+               class="nav-link {{ request()->routeIs($securityRoute) ? 'active' : '' }}">
+                <span class="nav-icon" aria-hidden="true">⚿</span>
+                <p>{{ __('website.account_security') }}</p>
+            </a>
+        </li>
+
+    </ul>
+</nav>
         </div>
     </aside>
     <main class="content-wrapper">
@@ -178,7 +315,7 @@
             </div>
         </section>
     </main>
-    <footer class="main-footer text-sm">SANAD &middot; {{ __('منصة إدارة المساعدات الإنسانية') }}</footer>
+    <footer class="main-footer text-sm">SANAD &middot; {{ __('website.humanitarian_aid_management_platform') }}</footer>
 </div>
 <script src="{{ asset('dashboard/plugins/jquery/jquery.min.js') }}"></script>
 <script src="{{ asset('dashboard/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>

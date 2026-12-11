@@ -55,7 +55,7 @@ class ProjectAssignmentController extends Controller
 
         return back()->with(
             'success',
-            __('تم توزيع الموظفين على المشروع بنجاح.')
+            __('website.employees_assigned_to_the_project_successfully')
         );
     }
 
@@ -71,7 +71,7 @@ class ProjectAssignmentController extends Controller
 
         return back()->with(
             'success',
-            __('تم إلغاء توزيع الموظف بنجاح.')
+            __('website.employee_unassigned_successfully')
         );
     }
 }

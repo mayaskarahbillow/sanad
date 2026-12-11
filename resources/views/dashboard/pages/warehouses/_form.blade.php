@@ -1,7 +1,7 @@
 <div class="row">
 
     <div class="col-md-6 mb-3">
-        <label>{{ __('اسم المستودع') }} *</label>
+        <label>{{ __('website.warehouse_name') }} *</label>
         <input type="text" name="name"
                class="form-control"
                maxlength="255"
@@ -14,7 +14,7 @@
     </div>
 
     <div class="col-md-6 mb-3">
-        <label>{{ __('موقع المستودع') }} *</label>
+        <label>{{ __('website.warehouse_location') }} *</label>
         <input type="text" name="location"
                class="form-control"
                maxlength="255"
@@ -27,7 +27,7 @@
     </div>
 
     <div class="col-md-6 mb-3">
-        <label>{{ __('مسؤول المستودع') }}</label>
+        <label>{{ __('website.warehouse_manager') }}</label>
         <input type="text" name="manager_name"
                class="form-control"
                maxlength="255"
@@ -39,7 +39,7 @@
     </div>
 
     <div class="col-md-6 mb-3">
-        <label>{{ __('رقم الهاتف') }}</label>
+        <label>{{ __('website.phone_number') }}</label>
         <input type="text" name="phone"
                class="form-control"
                maxlength="30"
@@ -51,7 +51,7 @@
     </div>
 
     <div class="col-md-12 mb-3">
-        <label>{{ __('الملاحظات') }}</label>
+        <label>{{ __('website.notes') }}</label>
 
         <textarea name="notes"
                   class="form-control"

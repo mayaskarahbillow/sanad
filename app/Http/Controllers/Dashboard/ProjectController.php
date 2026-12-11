@@ -80,7 +80,7 @@ class ProjectController extends Controller
 
         return redirect()
             ->route('dashboard.projects.index')
-            ->with('success', __('تم إضافة المشروع بنجاح.'));
+            ->with('success', __('website.project_added_successfully'));
     }
 
     public function edit(Project $project)
@@ -103,7 +103,7 @@ class ProjectController extends Controller
 
         return redirect()
             ->route('dashboard.projects.index')
-            ->with('success', __('تم تعديل المشروع بنجاح.'));
+            ->with('success', __('website.project_updated_successfully'));
     }
 
     public function updateStatus(Request $request, Project $project)
@@ -121,7 +121,7 @@ class ProjectController extends Controller
 
         return back()->with(
             'success',
-            __('تم تحديث حالة المشروع بنجاح.')
+            __('website.project_status_updated_successfully')
         );
     }
 

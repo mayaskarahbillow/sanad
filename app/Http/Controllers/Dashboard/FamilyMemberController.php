@@ -53,7 +53,7 @@ class FamilyMemberController extends Controller
                 'dashboard.beneficiaries.family-members.index',
                 $beneficiary
             )
-            ->with('success', __('تم إضافة فرد الأسرة بنجاح.'));
+            ->with('success', __('website.family_member_added_successfully'));
     }
 
     public function edit(
@@ -96,7 +96,7 @@ class FamilyMemberController extends Controller
                 'dashboard.beneficiaries.family-members.index',
                 $beneficiary
             )
-            ->with('success', __('تم تعديل بيانات فرد الأسرة بنجاح.'));
+            ->with('success', __('website.family_member_details_updated_successfully'));
     }
 
     public function destroy(
@@ -118,7 +118,7 @@ class FamilyMemberController extends Controller
                 'dashboard.beneficiaries.family-members.index',
                 $beneficiary
             )
-            ->with('success', __('تم حذف فرد الأسرة بنجاح.'));
+            ->with('success', __('website.family_member_deleted_successfully'));
     }
 
     private function validatedData(Request $request): array

@@ -34,4 +34,8 @@ class Beneficiary extends Model
                     {
                         return $this->hasMany(AidRequest::class);
                     }
+            public function user()
+{
+    return $this->belongsTo(User::class);
+}
 }

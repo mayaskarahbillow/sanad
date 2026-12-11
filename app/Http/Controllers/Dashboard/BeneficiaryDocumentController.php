@@ -106,7 +106,7 @@ class BeneficiaryDocumentController extends Controller
                 'dashboard.beneficiaries.documents.index',
                 $beneficiary
             )
-            ->with('success', __('تم رفع الوثيقة بنجاح.'));
+            ->with('success', __('website.document_uploaded_successfully'));
     }
 
     public function download(
@@ -174,7 +174,7 @@ class BeneficiaryDocumentController extends Controller
                 'dashboard.beneficiaries.documents.index',
                 $beneficiary
             )
-            ->with('success', __('تم تعديل بيانات الوثيقة بنجاح.'));
+            ->with('success', __('website.document_details_updated_successfully'));
     }
 
     public function destroy(
@@ -201,7 +201,7 @@ class BeneficiaryDocumentController extends Controller
                 'dashboard.beneficiaries.documents.index',
                 $beneficiary
             )
-            ->with('success', __('تم حذف الوثيقة بنجاح.'));
+            ->with('success', __('website.document_deleted_successfully'));
     }
 
     private function authorizeAction(string $action): void

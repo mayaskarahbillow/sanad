@@ -1,13 +1,13 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('تعديل تبرع'))
+@section('title', __('website.edit_donation'))
 
 @section('content')
 
 <div class="card">
 
     <div class="card-header">
-        <h3 class="card-title">{{ __('تعديل تبرع') }}</h3>
+        <h3 class="card-title">{{ __('website.edit_donation') }}</h3>
     </div>
 
     <div class="card-body">
@@ -21,7 +21,7 @@
             @include('dashboard.pages.donations._form')
 
             <button type="submit" class="btn btn-primary">
-                {{ __('حفظ التعديلات') }}
+                {{ __('website.save_changes') }}
             </button>
 
             <a href="{{ route('dashboard.donations.index') }}"

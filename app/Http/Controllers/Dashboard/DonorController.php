@@ -63,7 +63,7 @@ class DonorController extends Controller
 
         return redirect()
             ->route('dashboard.donors.index')
-            ->with('success', __('تم إضافة المتبرع بنجاح.'));
+            ->with('success', __('website.donor_added_successfully'));
     }
 
     public function show(Donor $donor)
@@ -96,7 +96,7 @@ class DonorController extends Controller
 
         return redirect()
             ->route('dashboard.donors.index')
-            ->with('success', __('تم تعديل بيانات المتبرع بنجاح.'));
+            ->with('success', __('website.donor_updated_successfully'));
     }
 
     public function updateStatus(Request $request, Donor $donor)
@@ -113,7 +113,7 @@ class DonorController extends Controller
 
         return redirect()
             ->route('dashboard.donors.index')
-            ->with('success', __('تم تغيير حالة المتبرع بنجاح.'));
+            ->with('success', __('website.donor_status_updated_successfully'));
     }
 
     private function validatedData(Request $request): array

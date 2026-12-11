@@ -9,7 +9,7 @@
 @endif
 
 <div class="form-group mb-3">
-    <label>{{ __('الاسم الكامل') }}</label>
+    <label>{{ __('website.full_name') }}</label>
 
     <input type="text"
            name="full_name"
@@ -20,25 +20,25 @@
 </div>
 
 <div class="form-group mb-3">
-    <label>{{ __('صلة القرابة') }}</label>
+    <label>{{ __('website.relationship') }}</label>
 
     <select name="relationship"
             class="form-control" required>
 
         <option value="">
-            {{ __('اختر صلة القرابة') }}
+            {{ __('website.select_relationship') }}
         </option>
 
         @foreach([
-            'husband' => __('زوج'),
-            'wife' => __('زوجة'),
-            'son' => __('ابن'),
-            'daughter' => __('ابنة'),
-            'father' => __('أب'),
-            'mother' => __('أم'),
-            'brother' => __('أخ'),
-            'sister' => __('أخت'),
-            'other' => __('أخرى'),
+            'husband' => __('website.husband'),
+            'wife' => __('website.wife'),
+            'son' => __('website.son'),
+            'daughter' => __('website.daughter'),
+            'father' => __('website.father'),
+            'mother' => __('website.mother'),
+            'brother' => __('website.brother'),
+            'sister' => __('website.sister'),
+            'other' => __('website.other'),
         ] as $value => $label)
 
             <option value="{{ $value }}"
@@ -52,27 +52,27 @@
 </div>
 
 <div class="form-group mb-3">
-    <label>{{ __('الجنس') }}</label>
+    <label>{{ __('website.gender') }}</label>
 
     <select name="gender" class="form-control" required>
 
-        <option value="">{{ __('اختر الجنس') }}</option>
+        <option value="">{{ __('website.select_gender') }}</option>
 
         <option value="male"
             @selected(old('gender', $familyMember?->gender) === 'male')>
-            {{ __('ذكر') }}
+            {{ __('website.male') }}
         </option>
 
         <option value="female"
             @selected(old('gender', $familyMember?->gender) === 'female')>
-            {{ __('أنثى') }}
+            {{ __('website.female') }}
         </option>
 
     </select>
 </div>
 
 <div class="form-group mb-3">
-    <label>{{ __('تاريخ الميلاد') }}</label>
+    <label>{{ __('website.date_of_birth') }}</label>
 
     <input type="date"
            name="birth_date"
@@ -82,7 +82,7 @@
 </div>
 
 <div class="form-group mb-3">
-    <label>{{ __('الملاحظات') }}</label>
+    <label>{{ __('website.notes') }}</label>
 
     <textarea name="notes"
               class="form-control"
@@ -91,10 +91,10 @@
 </div>
 
 <button type="submit" class="btn btn-primary">
-    {{ __('حفظ') }}
+    {{ __('website.save') }}
 </button>
 
 <a href="{{ route('dashboard.beneficiaries.family-members.index', $beneficiary) }}"
    class="btn btn-secondary">
-    {{ __('إلغاء') }}
+    {{ __('website.cancel') }}
 </a>

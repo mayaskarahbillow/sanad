@@ -1,21 +1,21 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('تفاصيل طلب المساعدة'))
+@section('title', __('website.aid_request_details'))
 
 @section('content')
 
 @php
     $statusLabels = [
-        'pending' => __('قيد المراجعة'),
-        'approved' => __('مقبول'),
-        'rejected' => __('مرفوض'),
+        'pending' => __('website.under_review'),
+        'approved' => __('website.approved'),
+        'rejected' => __('website.rejected'),
     ];
 
     $priorityLabels = [
-        'low' => __('منخفضة'),
-        'normal' => __('عادية'),
-        'high' => __('عالية'),
-        'urgent' => __('عاجلة'),
+        'low' => __('website.low'),
+        'normal' => __('website.normal'),
+        'high' => __('website.high'),
+        'urgent' => __('website.urgent'),
     ];
 @endphp
 
@@ -23,7 +23,7 @@
 
     <div class="card-header">
         <h3 class="card-title">
-            {{ __('تفاصيل طلب المساعدة') }}
+            {{ __('website.aid_request_details') }}
         </h3>
     </div>
 
@@ -38,19 +38,19 @@
             <table class="table table-bordered">
 
                 <tr>
-                    <th>{{ __('رقم الطلب') }}</th>
+                    <th>{{ __('website.request_number') }}</th>
                     <td>{{ $aidRequest->id }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('المستفيد') }}</th>
+                    <th>{{ __('website.beneficiary') }}</th>
                     <td>
                         {{ $aidRequest->beneficiary?->full_name ?? '—' }}
                     </td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('المشروع') }}</th>
+                    <th>{{ __('website.project') }}</th>
                     <td>
                         {{ app()->getLocale() === 'en'
                             ? ($aidRequest->project?->name_en ?? $aidRequest->project?->name_ar ?? '—')
@@ -59,59 +59,59 @@
                 </tr>
 
                 <tr>
-                    <th>{{ __('عنوان الطلب') }}</th>
+                    <th>{{ __('website.request_title') }}</th>
                     <td>{{ $aidRequest->title }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('تفاصيل المساعدة المطلوبة') }}</th>
+                    <th>{{ __('website.details_of_requested_assistance') }}</th>
                     <td>{{ $aidRequest->description }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('تاريخ الطلب') }}</th>
+                    <th>{{ __('website.request_date') }}</th>
                     <td>
                         {{ $aidRequest->request_date?->format('Y-m-d') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('الأولوية') }}</th>
+                    <th>{{ __('website.priority') }}</th>
                     <td>
-                        {{ $priorityLabels[$aidRequest->priority] ?? __('غير محدد') }}
+                        {{ $priorityLabels[$aidRequest->priority] ?? __('website.unspecified') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('حالة الطلب') }}</th>
+                    <th>{{ __('website.request_status') }}</th>
                     <td>
-                        {{ $statusLabels[$aidRequest->status] ?? __('غير محدد') }}
+                        {{ $statusLabels[$aidRequest->status] ?? __('website.unspecified') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('الموظف مسجل الطلب') }}</th>
+                    <th>{{ __('website.created_by') }}</th>
                     <td>
                         {{ $aidRequest->creator?->name ?? '—' }}
                     </td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('الملاحظات') }}</th>
+                    <th>{{ __('website.notes') }}</th>
                     <td>{{ $aidRequest->notes ?? '—' }}</td>
                 </tr>
 
                 @if($aidRequest->status !== 'pending')
 
                     <tr>
-                        <th>{{ __('الموظف متخذ القرار') }}</th>
+                        <th>{{ __('website.reviewed_by') }}</th>
                         <td>
                             {{ $aidRequest->reviewer?->name ?? '—' }}
                         </td>
                     </tr>
 
                     <tr>
-                        <th>{{ __('تاريخ اتخاذ القرار') }}</th>
+                        <th>{{ __('website.decision_date') }}</th>
                         <td>
                             {{ $aidRequest->reviewed_at?->format('Y-m-d H:i') ?? '—' }}
                         </td>
@@ -122,7 +122,7 @@
                 @if($aidRequest->status === 'rejected')
 
                     <tr>
-                        <th>{{ __('سبب الرفض') }}</th>
+                        <th>{{ __('website.reason_for_rejection') }}</th>
                         <td>{{ $aidRequest->rejection_reason }}</td>
                     </tr>
 
@@ -145,9 +145,9 @@
 
                     <button type="submit"
                             class="btn btn-success"
-                            data-confirm="{{ __('هل أنت متأكد من قبول الطلب؟') }}"
+                            data-confirm="{{ __('website.are_you_sure_you_want_to_approve_this_request') }}"
                             onclick="return confirm(this.dataset.confirm)">
-                        {{ __('قبول الطلب') }}
+                        {{ __('website.approve_request') }}
                     </button>
 
                 </form>
@@ -165,7 +165,7 @@
 
                     <div class="form-group mb-3">
 
-                        <label>{{ __('سبب الرفض') }}</label>
+                        <label>{{ __('website.reason_for_rejection') }}</label>
 
                         <textarea name="rejection_reason"
                                   class="form-control"
@@ -183,9 +183,9 @@
 
                     <button type="submit"
                             class="btn btn-danger"
-                            data-confirm="{{ __('هل أنت متأكد من رفض الطلب؟') }}"
+                            data-confirm="{{ __('website.are_you_sure_you_want_to_reject_this_request') }}"
                             onclick="return confirm(this.dataset.confirm)">
-                        {{ __('رفض الطلب') }}
+                        {{ __('website.reject_request') }}
                     </button>
 
                 </form>
@@ -196,7 +196,7 @@
 
                 <a href="{{ route('dashboard.aid-requests.edit', $aidRequest) }}"
                    class="btn btn-warning">
-                    {{ __('تعديل') }}
+                    {{ __('website.edit') }}
                 </a>
 
             @endcan
@@ -205,7 +205,7 @@
 
         <a href="{{ route('dashboard.aid-requests.index') }}"
            class="btn btn-secondary">
-            {{ __('العودة إلى طلبات المساعدات') }}
+            {{ __('website.back_to_aid_requests') }}
         </a>
 
     </div>

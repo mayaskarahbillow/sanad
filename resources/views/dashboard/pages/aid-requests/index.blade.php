@@ -1,34 +1,34 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('إدارة طلبات المساعدات'))
+@section('title', __('website.manage_aid_requests'))
 
 @section('content')
 
 @php
     $statusLabels = [
-        'pending' => __('قيد المراجعة'),
-        'approved' => __('مقبول'),
-        'rejected' => __('مرفوض'),
+        'pending' => __('website.under_review'),
+        'approved' => __('website.approved'),
+        'rejected' => __('website.rejected'),
     ];
 
     $priorityLabels = [
-        'low' => __('منخفضة'),
-        'normal' => __('عادية'),
-        'high' => __('عالية'),
-        'urgent' => __('عاجلة'),
+        'low' => __('website.low'),
+        'normal' => __('website.normal'),
+        'high' => __('website.high'),
+        'urgent' => __('website.urgent'),
     ];
 @endphp
 
 <div class="card">
     <div class="card-header">
         <h3 class="card-title">
-            {{ __('إدارة طلبات المساعدات') }}
+            {{ __('website.manage_aid_requests') }}
         </h3>
 
         @can('aid_requests.create')
             <a href="{{ route('dashboard.aid-requests.create') }}"
                class="btn btn-primary">
-                {{ __('إضافة طلب مساعدة') }}
+                {{ __('website.add_aid_request') }}
             </a>
         @endcan
     </div>
@@ -46,14 +46,14 @@
                        name="q"
                        class="form-control"
                        value="{{ request('q') }}"
-                       placeholder="{{ __('البحث بعنوان الطلب أو اسم المستفيد') }}">
+                       placeholder="{{ __('website.search_by_request_title_or_beneficiary_name') }}">
             </div>
 
             <div class="col-md-3 mb-2">
                 <select name="status" class="form-control">
 
                     <option value="">
-                        {{ __('جميع الحالات') }}
+                        {{ __('website.all_statuses') }}
                     </option>
 
                     @foreach($statuses as $status)
@@ -70,7 +70,7 @@
                 <select name="priority" class="form-control">
 
                     <option value="">
-                        {{ __('جميع الأولويات') }}
+                        {{ __('website.all_priorities') }}
                     </option>
 
                     @foreach($priorities as $priority)
@@ -86,12 +86,12 @@
             <div class="col-md-2 mb-2">
                 <button type="submit"
                         class="btn btn-primary">
-                    {{ __('بحث') }}
+                    {{ __('website.search_2') }}
                 </button>
 
                 <a href="{{ route('dashboard.aid-requests.index') }}"
                    class="btn btn-secondary">
-                    {{ __('إعادة ضبط') }}
+                    {{ __('website.reset') }}
                 </a>
             </div>
 
@@ -104,13 +104,13 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>{{ __('عنوان الطلب') }}</th>
-                        <th>{{ __('المستفيد') }}</th>
-                        <th>{{ __('المشروع') }}</th>
-                        <th>{{ __('تاريخ الطلب') }}</th>
-                        <th>{{ __('الأولوية') }}</th>
-                        <th>{{ __('الحالة') }}</th>
-                        <th>{{ __('الإجراءات') }}</th>
+                        <th>{{ __('website.request_title') }}</th>
+                        <th>{{ __('website.beneficiary') }}</th>
+                        <th>{{ __('website.project') }}</th>
+                        <th>{{ __('website.request_date') }}</th>
+                        <th>{{ __('website.priority') }}</th>
+                        <th>{{ __('website.status') }}</th>
+                        <th>{{ __('website.actions') }}</th>
                     </tr>
                 </thead>
 
@@ -138,18 +138,18 @@
                             </td>
 
                             <td>
-                                {{ $priorityLabels[$aidRequest->priority] ?? __('غير محدد') }}
+                                {{ $priorityLabels[$aidRequest->priority] ?? __('website.unspecified') }}
                             </td>
 
                             <td>
-                                {{ $statusLabels[$aidRequest->status] ?? __('غير محدد') }}
+                                {{ $statusLabels[$aidRequest->status] ?? __('website.unspecified') }}
                             </td>
 
                             <td>
 
                                 <a href="{{ route('dashboard.aid-requests.show', $aidRequest) }}"
                                    class="btn btn-info btn-sm mb-1">
-                                    {{ __('التفاصيل') }}
+                                    {{ __('website.details') }}
                                 </a>
 
                                 @can('aid_requests.update')
@@ -157,7 +157,7 @@
 
                                         <a href="{{ route('dashboard.aid-requests.edit', $aidRequest) }}"
                                            class="btn btn-warning btn-sm mb-1">
-                                            {{ __('تعديل') }}
+                                            {{ __('website.edit') }}
                                         </a>
 
                                     @endif
@@ -170,7 +170,7 @@
 
                         <tr>
                             <td colspan="8" class="text-center">
-                                {{ __('لا توجد طلبات مساعدات') }}
+                                {{ __('website.no_aid_requests') }}
                             </td>
                         </tr>
 

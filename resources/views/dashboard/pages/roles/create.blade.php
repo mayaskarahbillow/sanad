@@ -1,7 +1,7 @@
 @extends('layouts.dashboard.index')
-@section('title', __('إضافة دور'))
+@section('title', __('website.add_role'))
 @section('content')
-    <h1 class="h3 font-weight-bold mb-4">{{ __('إضافة دور') }}</h1>
+    <h1 class="h3 font-weight-bold mb-4">{{ __('website.add_role') }}</h1>
     @include('dashboard.pages.roles._messages')
     <form method="POST" action="{{ route('dashboard.roles.store') }}">
         @csrf

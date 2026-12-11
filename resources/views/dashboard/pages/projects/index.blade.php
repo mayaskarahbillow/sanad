@@ -1,26 +1,26 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('المشاريع الإنسانية'))
+@section('title', __('website.humanitarian_projects'))
 
 @section('content')
 
 @php
     $statusLabels = [
-        'pending' => __('قيد الانتظار'),
-        'active' => __('قيد التنفيذ'),
-        'completed' => __('مكتمل'),
-        'cancelled' => __('ملغى'),
+        'pending' => __('website.pending'),
+        'active' => __('website.in_progress'),
+        'completed' => __('website.completed'),
+        'cancelled' => __('website.cancelled'),
     ];
 @endphp
 
 <div class="card">
     <div class="card-header">
-        <h3 class="card-title">{{ __('المشاريع الإنسانية') }}</h3>
+        <h3 class="card-title">{{ __('website.humanitarian_projects') }}</h3>
 
         @can('projects.create')
             <a href="{{ route('dashboard.projects.create') }}"
                class="btn btn-primary">
-                {{ __('إضافة مشروع') }}
+                {{ __('website.add_project') }}
             </a>
         @endcan
     </div>
@@ -37,12 +37,12 @@
                 <input type="text" name="q"
                        class="form-control"
                        value="{{ request('q') }}"
-                       placeholder="{{ __('البحث عن مشروع') }}">
+                       placeholder="{{ __('website.search_for_a_project') }}">
             </div>
 
             <div class="col-md-3 mb-2">
                 <select name="project_category_id" class="form-control">
-                    <option value="">{{ __('جميع التصنيفات') }}</option>
+                    <option value="">{{ __('website.all_categories') }}</option>
 
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}"
@@ -55,7 +55,7 @@
 
             <div class="col-md-3 mb-2">
                 <select name="status" class="form-control">
-                    <option value="">{{ __('جميع الحالات') }}</option>
+                    <option value="">{{ __('website.all_statuses') }}</option>
 
                     @foreach($statuses as $status)
                         <option value="{{ $status }}"
@@ -68,7 +68,7 @@
 
             <div class="col-md-2 mb-2">
                 <button class="btn btn-primary" type="submit">
-                    {{ __('بحث') }}
+                    {{ __('website.search_2') }}
                 </button>
             </div>
         </form>
@@ -78,12 +78,12 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>{{ __('اسم المشروع') }}</th>
-                        <th>{{ __('التصنيف') }}</th>
-                        <th>{{ __('الموقع') }}</th>
-                        <th>{{ __('الميزانية') }}</th>
-                        <th>{{ __('الحالة') }}</th>
-                        <th>{{ __('الإجراءات') }}</th>
+                        <th>{{ __('website.project_name') }}</th>
+                        <th>{{ __('website.category') }}</th>
+                        <th>{{ __('website.location') }}</th>
+                        <th>{{ __('website.budget') }}</th>
+                        <th>{{ __('website.status') }}</th>
+                        <th>{{ __('website.actions') }}</th>
                     </tr>
                 </thead>
 
@@ -104,20 +104,20 @@
                             <td>{{ $project->budget ?? '—' }}</td>
 
                             <td>
-                                {{ $statusLabels[$project->status] ?? __('غير محدد') }}
+                                {{ $statusLabels[$project->status] ?? __('website.unspecified') }}
                             </td>
 
                             <td>
                                                             @can('projects.assignments.view')
                                 <a href="{{ route('dashboard.projects.assignments.index', $project) }}"
                                 class="btn btn-sm btn-info mb-2">
-                                    {{ __('توزيع الموظفين') }}
+                                    {{ __('website.assign_employees') }}
                                 </a>
                                                             @endcan
                                 @can('projects.update')
                                     <a class="btn btn-sm btn-warning mb-2"
                                        href="{{ route('dashboard.projects.edit', $project) }}">
-                                        {{ __('تعديل') }}
+                                        {{ __('website.edit') }}
                                     </a>
                                 @endcan
 
@@ -137,7 +137,7 @@
                                         </select>
 
                                         <button class="btn btn-sm btn-secondary" type="submit">
-                                            {{ __('تغيير الحالة') }}
+                                            {{ __('website.change_status') }}
                                         </button>
                                     </form>
                                 @endcan
@@ -146,7 +146,7 @@
                     @empty
                         <tr>
                             <td colspan="7" class="text-center">
-                                {{ __('لا توجد مشاريع') }}
+                                {{ __('website.no_projects') }}
                             </td>
                         </tr>
                     @endforelse

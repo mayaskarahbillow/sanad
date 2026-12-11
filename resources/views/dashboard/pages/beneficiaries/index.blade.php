@@ -1,17 +1,17 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('إدارة المستفيدين'))
+@section('title', __('website.manage_beneficiaries'))
 
 @section('content')
 
 <div class="card">
     <div class="card-header">
-        <h3 class="card-title">{{ __('إدارة المستفيدين') }}</h3>
+        <h3 class="card-title">{{ __('website.manage_beneficiaries') }}</h3>
 
         @can('beneficiaries.create')
             <a href="{{ route('dashboard.beneficiaries.create') }}"
                class="btn btn-primary">
-                {{ __('إضافة مستفيد') }}
+                {{ __('website.add_beneficiary') }}
             </a>
         @endcan
     </div>
@@ -28,36 +28,36 @@
                 <input type="text" name="q"
                        class="form-control"
                        value="{{ request('q') }}"
-                       placeholder="{{ __('البحث بالاسم أو الهاتف') }}">
+                       placeholder="{{ __('website.search_by_name_or_phone_number') }}">
             </div>
 
             <div class="col-md-3 mb-2">
                 <select name="gender" class="form-control">
-                    <option value="">{{ __('الجميع') }}</option>
+                    <option value="">{{ __('website.all_2') }}</option>
                     <option value="male" @selected(request('gender') === 'male')>
-                        {{ __('ذكر') }}
+                        {{ __('website.male') }}
                     </option>
                     <option value="female" @selected(request('gender') === 'female')>
-                        {{ __('أنثى') }}
+                        {{ __('website.female') }}
                     </option>
                 </select>
             </div>
 
             <div class="col-md-3 mb-2">
                 <select name="status" class="form-control">
-                    <option value="">{{ __('جميع الحالات') }}</option>
+                    <option value="">{{ __('website.all_statuses') }}</option>
                     <option value="1" @selected(request('status') === '1')>
-                        {{ __('فعال') }}
+                        {{ __('website.active_2') }}
                     </option>
                     <option value="0" @selected(request('status') === '0')>
-                        {{ __('غير فعال') }}
+                        {{ __('website.inactive_2') }}
                     </option>
                 </select>
             </div>
 
             <div class="col-md-2 mb-2">
                 <button type="submit" class="btn btn-primary">
-                    {{ __('بحث') }}
+                    {{ __('website.search_2') }}
                 </button>
             </div>
 
@@ -69,10 +69,10 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>{{ __('الاسم الكامل') }}</th>
-                        <th>{{ __('الجنس') }}</th>
-                        <th>{{ __('الحالة') }}</th>
-                        <th>{{ __('الإجراءات') }}</th>
+                        <th>{{ __('website.full_name') }}</th>
+                        <th>{{ __('website.gender') }}</th>
+                        <th>{{ __('website.status') }}</th>
+                        <th>{{ __('website.actions') }}</th>
                     </tr>
                 </thead>
 
@@ -84,28 +84,28 @@
 
                             <td>
                                 {{ $beneficiary->gender === 'male'
-                                    ? __('ذكر')
-                                    : __('أنثى') }}
+                                    ? __('website.male')
+                                    : __('website.female') }}
                             </td>
 
                             <td>
                                 {{ $beneficiary->is_active
-                                    ? __('فعال')
-                                    : __('غير فعال') }}
+                                    ? __('website.active_2')
+                                    : __('website.inactive_2') }}
                             </td>
 
                             <td>
                                 @can('beneficiaries.view')
                                     <a href="{{ route('dashboard.beneficiaries.show', $beneficiary) }}"
                                        class="btn btn-info btn-sm mb-1">
-                                        {{ __('التفاصيل') }}
+                                        {{ __('website.details') }}
                                     </a>
                                 @endcan
 
                                 @can('beneficiaries.update')
                                     <a href="{{ route('dashboard.beneficiaries.edit', $beneficiary) }}"
                                        class="btn btn-warning btn-sm mb-1">
-                                        {{ __('تعديل') }}
+                                        {{ __('website.edit') }}
                                     </a>
                                 @endcan
 
@@ -122,8 +122,8 @@
                                         <button type="submit"
                                                 class="btn btn-secondary btn-sm mb-1">
                                             {{ $beneficiary->is_active
-                                                ? __('تعطيل')
-                                                : __('تفعيل') }}
+                                                ? __('website.deactivate')
+                                                : __('website.activate') }}
                                         </button>
                                     </form>
                                 @endcan
@@ -132,7 +132,7 @@
                     @empty
                         <tr>
                             <td colspan="5" class="text-center">
-                                {{ __('لا يوجد مستفيدون') }}
+                                {{ __('website.no_beneficiaries') }}
                             </td>
                         </tr>
                     @endforelse

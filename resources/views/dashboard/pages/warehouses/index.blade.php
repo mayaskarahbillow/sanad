@@ -1,6 +1,6 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('إدارة المستودعات'))
+@section('title', __('website.warehouse_management'))
 
 @section('content')
 
@@ -8,12 +8,12 @@
 
     <div class="card-header">
 
-        <h3 class="card-title">{{ __('إدارة المستودعات') }}</h3>
+        <h3 class="card-title">{{ __('website.warehouse_management') }}</h3>
 
         @can('warehouses.create')
             <a href="{{ route('dashboard.warehouses.create') }}"
                class="btn btn-primary">
-                {{ __('إضافة مستودع') }}
+                {{ __('website.add_warehouse') }}
             </a>
         @endcan
 
@@ -31,7 +31,7 @@
                 <input type="text" name="q"
                        class="form-control"
                        value="{{ request('q') }}"
-                       placeholder="{{ __('البحث عن مستودع') }}">
+                       placeholder="{{ __('website.search_warehouses') }}">
             </div>
 
             <div class="col-md-4 mb-2">
@@ -39,17 +39,17 @@
                 <select name="status" class="form-control">
 
                     <option value="">
-                        {{ __('جميع الحالات') }}
+                        {{ __('website.all_statuses') }}
                     </option>
 
                     <option value="1"
                         @selected(request('status') === '1')>
-                        {{ __('فعال') }}
+                        {{ __('website.active_2') }}
                     </option>
 
                     <option value="0"
                         @selected(request('status') === '0')>
-                        {{ __('غير فعال') }}
+                        {{ __('website.inactive_2') }}
                     </option>
 
                 </select>
@@ -59,12 +59,12 @@
             <div class="col-md-3 mb-2">
 
                 <button type="submit" class="btn btn-primary">
-                    {{ __('بحث') }}
+                    {{ __('website.search_2') }}
                 </button>
 
                 <a href="{{ route('dashboard.warehouses.index') }}"
                    class="btn btn-secondary">
-                    {{ __('إعادة ضبط') }}
+                    {{ __('website.reset') }}
                 </a>
 
             </div>
@@ -78,12 +78,12 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>{{ __('اسم المستودع') }}</th>
-                        <th>{{ __('موقع المستودع') }}</th>
-                        <th>{{ __('مسؤول المستودع') }}</th>
-                        <th>{{ __('رقم الهاتف') }}</th>
-                        <th>{{ __('الحالة') }}</th>
-                        <th>{{ __('الإجراءات') }}</th>
+                        <th>{{ __('website.warehouse_name') }}</th>
+                        <th>{{ __('website.warehouse_location') }}</th>
+                        <th>{{ __('website.warehouse_manager') }}</th>
+                        <th>{{ __('website.phone_number') }}</th>
+                        <th>{{ __('website.status') }}</th>
+                        <th>{{ __('website.actions') }}</th>
                     </tr>
                 </thead>
 
@@ -103,8 +103,8 @@
                                 <span class="badge {{ $warehouse->is_active ? 'badge-success' : 'badge-secondary' }}">
 
                                     {{ $warehouse->is_active
-                                        ? __('فعال')
-                                        : __('غير فعال') }}
+                                        ? __('website.active_2')
+                                        : __('website.inactive_2') }}
 
                                 </span>
                             </td>
@@ -114,14 +114,14 @@
                                 @can('warehouses.view')
                                     <a href="{{ route('dashboard.warehouses.show', $warehouse) }}"
                                        class="btn btn-info btn-sm">
-                                        {{ __('عرض') }}
+                                        {{ __('website.view') }}
                                     </a>
                                 @endcan
 
                                 @can('warehouses.update')
                                     <a href="{{ route('dashboard.warehouses.edit', $warehouse) }}"
                                        class="btn btn-warning btn-sm">
-                                        {{ __('تعديل') }}
+                                        {{ __('website.edit') }}
                                     </a>
                                 @endcan
 
@@ -142,8 +142,8 @@
                                                 class="btn btn-sm {{ $warehouse->is_active ? 'btn-danger' : 'btn-success' }}">
 
                                             {{ $warehouse->is_active
-                                                ? __('تعطيل')
-                                                : __('تفعيل') }}
+                                                ? __('website.deactivate')
+                                                : __('website.activate') }}
 
                                         </button>
 
@@ -159,7 +159,7 @@
 
                         <tr>
                             <td colspan="7" class="text-center">
-                                {{ __('لا توجد مستودعات') }}
+                                {{ __('website.no_warehouses_found') }}
                             </td>
                         </tr>
 

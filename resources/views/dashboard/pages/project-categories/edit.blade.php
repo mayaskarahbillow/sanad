@@ -1,23 +1,23 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('تعديل تصنيف مشروع'))
+@section('title', __('website.edit_project_category'))
 
 @section('content')
 
     <div class="d-flex flex-wrap align-items-center justify-content-between mb-4" style="gap:12px;">
         <div>
             <h1 class="h3 font-weight-bold mb-1">
-                {{ __('تعديل تصنيف مشروع') }}
+                {{ __('website.edit_project_category') }}
             </h1>
 
             <p class="text-muted mb-0">
-                {{ __('تعديل بيانات تصنيف المشروع في سند') }}
+                {{ __('website.edit_project_category_details_in_sanad') }}
             </p>
         </div>
 
         <a class="btn btn-outline-primary"
            href="{{ route('dashboard.project-categories.index') }}">
-            {{ __('العودة إلى التصنيفات') }}
+            {{ __('website.back_to_categories') }}
         </a>
     </div>
 
@@ -34,7 +34,7 @@
 
                 <div class="form-group">
                     <label for="name_ar">
-                        {{ __('اسم التصنيف بالعربية') }}
+                        {{ __('website.category_name_in_arabic') }}
                     </label>
 
                     <input type="text"
@@ -55,7 +55,7 @@
 
                 <div class="form-group">
                     <label for="name_en">
-                        {{ __('اسم التصنيف بالإنجليزية') }}
+                        {{ __('website.category_name_in_english') }}
                     </label>
 
                     <input type="text"
@@ -76,7 +76,7 @@
 
                 <div class="form-group">
                     <label for="description">
-                        {{ __('الوصف') }}
+                        {{ __('website.description') }}
                     </label>
 
                     <textarea id="description"
@@ -95,12 +95,12 @@
                 <div class="d-flex flex-wrap mt-4" style="gap:8px;">
 
                     <button type="submit" class="btn btn-primary">
-                        {{ __('حفظ التعديلات') }}
+                        {{ __('website.save_changes') }}
                     </button>
 
                     <a class="btn btn-outline-secondary"
                        href="{{ route('dashboard.project-categories.index') }}">
-                        {{ __('إلغاء') }}
+                        {{ __('website.cancel') }}
                     </a>
 
                 </div>

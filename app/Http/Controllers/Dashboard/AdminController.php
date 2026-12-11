@@ -61,7 +61,7 @@ class AdminController extends Controller
         $admin->save();
 
         return redirect()->route('dashboard.admins.index')
-            ->with('success', __('تم إنشاء حساب الموظف. يجب عليه تفعيل المصادقة الثنائية عند الدخول.'));
+            ->with('success', __('website.employee_account_created_two_factor_authentication_is_required_at_sign'));
     }
 
     public function edit(Admin $admin)
@@ -80,7 +80,7 @@ class AdminController extends Controller
         $admin->update($data);
 
         return redirect()->route('dashboard.admins.index')
-            ->with('success', __('تم تعديل بيانات الموظف.'));
+            ->with('success', __('website.employee_details_updated'));
     }
 
     public function updateStatus(Request $request, Admin $admin)
@@ -95,7 +95,7 @@ class AdminController extends Controller
         $admin->save();
 
         return redirect()->route('dashboard.admins.index')
-            ->with('success', __('تم تحديث حالة الموظف.'));
+            ->with('success', __('website.employee_status_updated'));
     }
 
     protected function authorizeManagement(string $ability): void

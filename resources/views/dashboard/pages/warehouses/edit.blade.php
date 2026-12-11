@@ -1,13 +1,13 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('تعديل مستودع'))
+@section('title', __('website.edit_warehouse'))
 
 @section('content')
 
 <div class="card">
 
     <div class="card-header">
-        <h3 class="card-title">{{ __('تعديل مستودع') }}</h3>
+        <h3 class="card-title">{{ __('website.edit_warehouse') }}</h3>
     </div>
 
     <div class="card-body">
@@ -21,7 +21,7 @@
             @include('dashboard.pages.warehouses._form')
 
             <button type="submit" class="btn btn-primary">
-                {{ __('حفظ التعديلات') }}
+                {{ __('website.save_changes') }}
             </button>
 
             <a href="{{ route('dashboard.warehouses.index') }}"

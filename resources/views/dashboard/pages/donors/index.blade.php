@@ -1,18 +1,18 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('إدارة المتبرعين'))
+@section('title', __('website.donor_management'))
 
 @section('content')
 
 <div class="card">
 
     <div class="card-header">
-        <h3 class="card-title">{{ __('إدارة المتبرعين') }}</h3>
+        <h3 class="card-title">{{ __('website.donor_management') }}</h3>
 
         @can('donors.create')
             <a href="{{ route('dashboard.donors.create') }}"
                class="btn btn-primary">
-                {{ __('إضافة متبرع') }}
+                {{ __('website.add_donor') }}
             </a>
         @endcan
     </div>
@@ -30,49 +30,49 @@
                        name="q"
                        class="form-control"
                        value="{{ request('q') }}"
-                       placeholder="{{ __('البحث عن متبرع') }}">
+                       placeholder="{{ __('website.search_for_a_donor') }}">
             </div>
 
             <div class="col-md-3 mb-2">
                 <select name="type" class="form-control">
-                    <option value="">{{ __('جميع الأنواع') }}</option>
+                    <option value="">{{ __('website.all_types') }}</option>
 
                     <option value="individual"
                         @selected(request('type') === 'individual')>
-                        {{ __('فرد') }}
+                        {{ __('website.individual') }}
                     </option>
 
                     <option value="organization"
                         @selected(request('type') === 'organization')>
-                        {{ __('مؤسسة') }}
+                        {{ __('website.organization') }}
                     </option>
                 </select>
             </div>
 
             <div class="col-md-3 mb-2">
                 <select name="status" class="form-control">
-                    <option value="">{{ __('جميع الحالات') }}</option>
+                    <option value="">{{ __('website.all_statuses') }}</option>
 
                     <option value="1"
                         @selected(request('status') === '1')>
-                        {{ __('فعال') }}
+                        {{ __('website.active_2') }}
                     </option>
 
                     <option value="0"
                         @selected(request('status') === '0')>
-                        {{ __('غير فعال') }}
+                        {{ __('website.inactive_2') }}
                     </option>
                 </select>
             </div>
 
             <div class="col-md-2 mb-2">
                 <button type="submit" class="btn btn-primary">
-                    {{ __('بحث') }}
+                    {{ __('website.search_2') }}
                 </button>
 
                 <a href="{{ route('dashboard.donors.index') }}"
                    class="btn btn-secondary">
-                    {{ __('إعادة ضبط') }}
+                    {{ __('website.reset') }}
                 </a>
             </div>
 
@@ -85,12 +85,12 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>{{ __('اسم المتبرع') }}</th>
-                        <th>{{ __('نوع المتبرع') }}</th>
-                        <th>{{ __('رقم الهاتف') }}</th>
-                        <th>{{ __('البريد الإلكتروني') }}</th>
-                        <th>{{ __('الحالة') }}</th>
-                        <th>{{ __('الإجراءات') }}</th>
+                        <th>{{ __('website.donor_name') }}</th>
+                        <th>{{ __('website.donor_type') }}</th>
+                        <th>{{ __('website.phone_number') }}</th>
+                        <th>{{ __('website.email') }}</th>
+                        <th>{{ __('website.status') }}</th>
+                        <th>{{ __('website.actions') }}</th>
                     </tr>
                 </thead>
 
@@ -105,8 +105,8 @@
 
                             <td>
                                 {{ $donor->type === 'individual'
-                                    ? __('فرد')
-                                    : __('مؤسسة') }}
+                                    ? __('website.individual')
+                                    : __('website.organization') }}
                             </td>
 
                             <td>{{ $donor->phone ?? '-' }}</td>
@@ -116,8 +116,8 @@
                             <td>
                                 <span class="badge {{ $donor->is_active ? 'badge-success' : 'badge-secondary' }}">
                                     {{ $donor->is_active
-                                        ? __('فعال')
-                                        : __('غير فعال') }}
+                                        ? __('website.active_2')
+                                        : __('website.inactive_2') }}
                                 </span>
                             </td>
 
@@ -126,14 +126,14 @@
                                 @can('donors.view')
                                     <a href="{{ route('dashboard.donors.show', $donor) }}"
                                        class="btn btn-info btn-sm">
-                                        {{ __('عرض') }}
+                                        {{ __('website.view') }}
                                     </a>
                                 @endcan
 
                                 @can('donors.update')
                                     <a href="{{ route('dashboard.donors.edit', $donor) }}"
                                        class="btn btn-warning btn-sm">
-                                        {{ __('تعديل') }}
+                                        {{ __('website.edit') }}
                                     </a>
                                 @endcan
 
@@ -153,8 +153,8 @@
                                                 class="btn btn-sm {{ $donor->is_active ? 'btn-danger' : 'btn-success' }}">
 
                                             {{ $donor->is_active
-                                                ? __('تعطيل')
-                                                : __('تفعيل') }}
+                                                ? __('website.deactivate')
+                                                : __('website.activate') }}
 
                                         </button>
 
@@ -168,7 +168,7 @@
 
                         <tr>
                             <td colspan="7" class="text-center">
-                                {{ __('لا يوجد متبرعون') }}
+                                {{ __('website.no_donors_found') }}
                             </td>
                         </tr>
 

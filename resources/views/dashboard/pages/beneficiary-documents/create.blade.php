@@ -1,6 +1,6 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('رفع وثيقة'))
+@section('title', __('website.upload_document'))
 
 @section('content')
 
@@ -8,7 +8,7 @@
 
     <div class="card-header">
         <h3 class="card-title">
-            {{ __('رفع وثيقة جديدة') }}
+            {{ __('website.upload_new_document') }}
         </h3>
     </div>
 
@@ -33,7 +33,7 @@
             @csrf
 
             <div class="form-group mb-3">
-                <label>{{ __('عنوان الوثيقة') }}</label>
+                <label>{{ __('website.document_title') }}</label>
 
                 <input type="text"
                        name="title"
@@ -45,21 +45,21 @@
 
             <div class="form-group mb-3">
 
-                <label>{{ __('نوع الوثيقة') }}</label>
+                <label>{{ __('website.document_type') }}</label>
 
                 <select name="document_type"
                         class="form-control" required>
 
                     <option value="">
-                        {{ __('اختر نوع الوثيقة') }}
+                        {{ __('website.select_document_type') }}
                     </option>
 
                     @foreach([
                         'identity' => __('وثيقة هوية'),
-                        'family_record' => __('دفتر عائلة'),
+                        'family_record' => __('website.family_register'),
                         'medical' => __('وثيقة طبية'),
-                        'proof_of_residence' => __('إثبات إقامة'),
-                        'other' => __('أخرى'),
+                        'proof_of_residence' => __('website.proof_of_residence'),
+                        'other' => __('website.other'),
                     ] as $value => $label)
 
                         <option value="{{ $value }}"
@@ -74,7 +74,7 @@
 
             <div class="form-group mb-3">
 
-                <label>{{ __('اختر الملف') }}</label>
+                <label>{{ __('website.select_a_file') }}</label>
 
                 <input type="file"
                        name="file"
@@ -83,14 +83,14 @@
                        required>
 
                 <small class="text-muted">
-                    {{ __('الملفات المسموحة: PDF وJPG وPNG، بحجم أقصى 5 ميغابايت.') }}
+                    {{ __('website.allowed_files_pdf_jpg_and_png_up_to_5_mb') }}
                 </small>
 
             </div>
 
             <div class="form-group mb-3">
 
-                <label>{{ __('الملاحظات') }}</label>
+                <label>{{ __('website.notes') }}</label>
 
                 <textarea name="notes"
                           class="form-control"
@@ -101,12 +101,12 @@
 
             <button type="submit"
                     class="btn btn-primary">
-                {{ __('رفع الوثيقة') }}
+                {{ __('website.upload_document_2') }}
             </button>
 
             <a href="{{ route('dashboard.beneficiaries.documents.index', $beneficiary) }}"
                class="btn btn-secondary">
-                {{ __('إلغاء') }}
+                {{ __('website.cancel') }}
             </a>
 
         </form>

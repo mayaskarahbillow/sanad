@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class WarehouseController extends Controller
 {
@@ -62,7 +64,7 @@ class WarehouseController extends Controller
 
         return redirect()
             ->route('dashboard.warehouses.index')
-            ->with('success', __('تم إضافة المستودع بنجاح.'));
+            ->with('success', __('website.warehouse_added_successfully'));
     }
 
     public function show(Warehouse $warehouse)
@@ -95,25 +97,44 @@ class WarehouseController extends Controller
 
         return redirect()
             ->route('dashboard.warehouses.index')
-            ->with('success', __('تم تعديل المستودع بنجاح.'));
+            ->with('success', __('website.warehouse_updated_successfully'));
     }
 
     public function updateStatus(Request $request, Warehouse $warehouse)
-    {
-        Gate::authorize('warehouses.status');
+{
+    Gate::authorize('warehouses.status');
 
-        $data = $request->validate([
-            'is_active' => ['required', 'boolean'],
-        ]);
+    $data = $request->validate([
+        'is_active' => ['required', 'boolean'],
+    ]);
 
-        $warehouse->update([
+    DB::transaction(function () use ($warehouse, $data) {
+
+        $lockedWarehouse = Warehouse::query()
+            ->lockForUpdate()
+            ->findOrFail($warehouse->id);
+
+        if (
+            !$data['is_active'] &&
+            $lockedWarehouse->stocks()
+                ->where('quantity', '>', 0)
+                ->exists()
+        ) {
+            throw ValidationException::withMessages([
+                'is_active' => __('website.a_warehouse_containing_stock_cannot_be_deactivated'),
+            ]);
+        }
+
+        $lockedWarehouse->update([
             'is_active' => $data['is_active'],
         ]);
 
-        return redirect()
-            ->route('dashboard.warehouses.index')
-            ->with('success', __('تم تغيير حالة المستودع بنجاح.'));
-    }
+    });
+
+    return redirect()
+        ->route('dashboard.warehouses.index')
+        ->with('success', __('website.warehouse_status_updated_successfully'));
+}
 
     private function validatedData(Request $request): array
     {

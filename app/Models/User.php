@@ -37,4 +37,18 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function beneficiary()
+{
+    return $this->hasOne(Beneficiary::class);
+}
+
+public function aidRequests()
+{
+    return $this->hasMany(
+        AidRequest::class,
+        'submitted_by_user_id'
+    );
+}
+
 }

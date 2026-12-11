@@ -1,33 +1,33 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('إدارة أفراد الأسرة'))
+@section('title', __('website.manage_family_members'))
 
 @section('content')
 
 @php
     $relationships = [
-        'husband' => __('زوج'),
-        'wife' => __('زوجة'),
-        'son' => __('ابن'),
-        'daughter' => __('ابنة'),
-        'father' => __('أب'),
-        'mother' => __('أم'),
-        'brother' => __('أخ'),
-        'sister' => __('أخت'),
-        'other' => __('أخرى'),
+        'husband' => __('website.husband'),
+        'wife' => __('website.wife'),
+        'son' => __('website.son'),
+        'daughter' => __('website.daughter'),
+        'father' => __('website.father'),
+        'mother' => __('website.mother'),
+        'brother' => __('website.brother'),
+        'sister' => __('website.sister'),
+        'other' => __('website.other'),
     ];
 @endphp
 
 <div class="card">
     <div class="card-header">
         <h3 class="card-title">
-            {{ __('إدارة أفراد الأسرة') }}
+            {{ __('website.manage_family_members') }}
         </h3>
 
         @can('family_members.create')
             <a href="{{ route('dashboard.beneficiaries.family-members.create', $beneficiary) }}"
                class="btn btn-primary">
-                {{ __('إضافة فرد للأسرة') }}
+                {{ __('website.add_family_member') }}
             </a>
         @endcan
     </div>
@@ -37,7 +37,7 @@
         @include('dashboard.pages.roles._messages')
 
         <h4>
-            {{ __('المستفيد') }}:
+            {{ __('website.beneficiary') }}:
             {{ $beneficiary->full_name }}
         </h4>
 
@@ -46,12 +46,12 @@
 
                 <thead>
                     <tr>
-                        <th>{{ __('الاسم الكامل') }}</th>
-                        <th>{{ __('صلة القرابة') }}</th>
-                        <th>{{ __('الجنس') }}</th>
-                        <th>{{ __('تاريخ الميلاد') }}</th>
-                        <th>{{ __('الملاحظات') }}</th>
-                        <th>{{ __('الإجراءات') }}</th>
+                        <th>{{ __('website.full_name') }}</th>
+                        <th>{{ __('website.relationship') }}</th>
+                        <th>{{ __('website.gender') }}</th>
+                        <th>{{ __('website.date_of_birth') }}</th>
+                        <th>{{ __('website.notes') }}</th>
+                        <th>{{ __('website.actions') }}</th>
                     </tr>
                 </thead>
 
@@ -62,13 +62,13 @@
                             <td>{{ $familyMember->full_name }}</td>
 
                             <td>
-                                {{ $relationships[$familyMember->relationship] ?? __('غير محدد') }}
+                                {{ $relationships[$familyMember->relationship] ?? __('website.unspecified') }}
                             </td>
 
                             <td>
                                 {{ $familyMember->gender === 'male'
-                                    ? __('ذكر')
-                                    : __('أنثى') }}
+                                    ? __('website.male')
+                                    : __('website.female') }}
                             </td>
 
                             <td>
@@ -82,7 +82,7 @@
                                 @can('family_members.update')
                                     <a href="{{ route('dashboard.beneficiaries.family-members.edit', [$beneficiary, $familyMember]) }}"
                                        class="btn btn-warning btn-sm mb-1">
-                                        {{ __('تعديل') }}
+                                        {{ __('website.edit') }}
                                     </a>
                                 @endcan
 
@@ -96,9 +96,9 @@
 
                                         <button type="submit"
                                                 class="btn btn-danger btn-sm mb-1"
-                                                data-confirm="{{ __('هل أنت متأكد من حذف فرد الأسرة؟') }}"
+                                                data-confirm="{{ __('website.are_you_sure_you_want_to_delete_this_family_member') }}"
                                                 onclick="return confirm(this.dataset.confirm)">
-                                            {{ __('حذف') }}
+                                            {{ __('website.delete') }}
                                         </button>
 
                                     </form>
@@ -111,7 +111,7 @@
 
                         <tr>
                             <td colspan="6" class="text-center">
-                                {{ __('لا يوجد أفراد أسرة مسجلون') }}
+                                {{ __('website.no_family_members_registered') }}
                             </td>
                         </tr>
 
@@ -125,7 +125,7 @@
 
         <a href="{{ route('dashboard.beneficiaries.show', $beneficiary) }}"
            class="btn btn-secondary mt-3">
-            {{ __('العودة إلى تفاصيل المستفيد') }}
+            {{ __('website.back_to_beneficiary_details') }}
         </a>
 
     </div>

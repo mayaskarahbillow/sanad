@@ -2,23 +2,23 @@
 
 namespace App\Providers;
 
+use App\Models\Admin;
+use App\Models\Distribution;
+use App\Observers\AdminObserver;
+use App\Observers\DistributionObserver;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        \App\Models\Admin::observe(\App\Observers\AdminObserver::class);
+        Admin::observe(AdminObserver::class);
+
+        Distribution::observe(DistributionObserver::class);
     }
 }

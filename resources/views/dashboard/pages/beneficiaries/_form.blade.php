@@ -9,7 +9,7 @@
 @endif
 
 <div class="form-group mb-3">
-    <label>{{ __('الاسم الكامل') }}</label>
+    <label>{{ __('website.full_name') }}</label>
     <input type="text" name="full_name"
            class="form-control"
            value="{{ old('full_name', $beneficiary?->full_name) }}"
@@ -17,7 +17,7 @@
 </div>
 
 <div class="form-group mb-3">
-    <label>{{ __('الرقم الوطني') }}</label>
+    <label>{{ __('website.national_id_number') }}</label>
     <input type="text" name="national_id"
            class="form-control"
            maxlength="50"
@@ -25,25 +25,25 @@
 </div>
 
 <div class="form-group mb-3">
-    <label>{{ __('الجنس') }}</label>
+    <label>{{ __('website.gender') }}</label>
 
     <select name="gender" class="form-control" required>
-        <option value="">{{ __('اختر الجنس') }}</option>
+        <option value="">{{ __('website.select_gender') }}</option>
 
         <option value="male"
             @selected(old('gender', $beneficiary?->gender) === 'male')>
-            {{ __('ذكر') }}
+            {{ __('website.male') }}
         </option>
 
         <option value="female"
             @selected(old('gender', $beneficiary?->gender) === 'female')>
-            {{ __('أنثى') }}
+            {{ __('website.female') }}
         </option>
     </select>
 </div>
 
 <div class="form-group mb-3">
-    <label>{{ __('تاريخ الميلاد') }}</label>
+    <label>{{ __('website.date_of_birth') }}</label>
 
     <input type="date" name="birth_date"
            class="form-control"
@@ -52,7 +52,7 @@
 </div>
 
 <div class="form-group mb-3">
-    <label>{{ __('رقم الهاتف') }}</label>
+    <label>{{ __('website.phone_number') }}</label>
 
     <input type="tel" name="phone"
            class="form-control"
@@ -61,7 +61,7 @@
 </div>
 
 <div class="form-group mb-3">
-    <label>{{ __('العنوان') }}</label>
+    <label>{{ __('website.address') }}</label>
 
     <input type="text" name="address"
            class="form-control"
@@ -70,16 +70,16 @@
 </div>
 
 <div class="form-group mb-3">
-    <label>{{ __('الحالة الاجتماعية') }}</label>
+    <label>{{ __('website.marital_status') }}</label>
 
     <select name="marital_status" class="form-control">
-        <option value="">{{ __('اختر الحالة الاجتماعية') }}</option>
+        <option value="">{{ __('website.select_marital_status') }}</option>
 
         @foreach([
-            'single' => __('أعزب'),
-            'married' => __('متزوج'),
-            'divorced' => __('مطلق'),
-            'widowed' => __('أرمل')
+            'single' => __('website.single'),
+            'married' => __('website.married'),
+            'divorced' => __('website.divorced'),
+            'widowed' => __('website.widowed')
         ] as $value => $label)
 
             <option value="{{ $value }}"
@@ -92,7 +92,7 @@
 </div>
 
 <div class="form-group mb-3">
-    <label>{{ __('الملاحظات') }}</label>
+    <label>{{ __('website.notes') }}</label>
 
     <textarea name="notes"
               class="form-control"
@@ -101,10 +101,10 @@
 </div>
 
 <button type="submit" class="btn btn-primary">
-    {{ __('حفظ') }}
+    {{ __('website.save') }}
 </button>
 
 <a href="{{ route('dashboard.beneficiaries.index') }}"
    class="btn btn-secondary">
-    {{ __('إلغاء') }}
+    {{ __('website.cancel') }}
 </a>

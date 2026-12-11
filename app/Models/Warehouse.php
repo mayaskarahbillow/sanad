@@ -18,4 +18,14 @@ class Warehouse extends Model
     protected $casts = [
         'is_active' => 'boolean',
     ];
+
+    public function stocks()
+{
+    return $this->hasMany(WarehouseStock::class);
+}
+
+public function distributions()
+{
+    return $this->hasMany(Distribution::class);
+}
 }

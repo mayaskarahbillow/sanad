@@ -9,7 +9,13 @@ return [
     'date' => 'التاريخ والوقت',
     'system' => 'النظام أو حساب محذوف',
     'empty' => 'لا توجد نشاطات مسجلة بعد.',
-    'subjects' => ['admin' => 'موظف', 'role' => 'دور'],
+
+    'subjects' => [
+        'admin' => 'موظف',
+        'role' => 'دور',
+        'distribution' => 'عملية توزيع',
+    ],
+
     'actions' => [
         'admin_created' => 'إضافة موظف',
         'admin_updated' => 'تعديل بيانات موظف',
@@ -19,5 +25,7 @@ return [
         'role_updated' => 'تعديل دور وصلاحياته',
         'role_deleted' => 'حذف دور',
         'roles_assigned' => 'تحديث أدوار موظف',
+        'distribution_created' => 'تنفيذ عملية توزيع مساعدات',
+        'distribution_updated' => 'تعديل ملاحظات عملية توزيع',
     ],
 ];

@@ -1,31 +1,30 @@
-
 /* SANAD shared theme */
 
 /* 1. Colors */
 
 :root {
-    --olive: #556b2f;
-    --olive-dark: #354724;
-    --aqua: #40b8b0;
-    --aqua-dark: #167d7f;
-    --page: #f5f7f4;
-    --panel: #ffffff;
-    --ink: #24332c;
-    --muted: #65746b;
-    --line: #dce5dc;
-    --accent: #e6f4ef;
+    --olive: #243E63;
+    --olive-dark: #14233D;
+    --aqua: #87CEEB;
+    --aqua-dark: #326D96;
+    --page: #F0F6FC;
+    --panel: #FFFFFF;
+    --ink: #14233D;
+    --muted: #526780;
+    --line: #CFDCE9;
+    --accent: #E0F2FE;
     --primary: var(--olive);
 }
 
 html[data-theme="dark"] {
     color-scheme: dark;
-    --page: #151f20;
-    --panel: #233230;
-    --ink: #edf5f0;
-    --muted: #b5c7bf;
-    --line: #435650;
-    --accent: #304943;
-    --primary: #a3b18a;
+    --page: #0F172A;
+    --panel: #1E293B;
+    --ink: #F1F5F9;
+    --muted: #B8C9DB;
+    --line: #334155;
+    --accent: #29435C;
+    --primary: #87CEEB;
 }
 
 /* 2. Fonts */
@@ -69,12 +68,6 @@ body.sanad-dashboard {
     border-color: var(--line);
 }
 
-.sanad-dashboard .content-wrapper {
-    background: var(--page);
-    color: var(--ink);
-    font-size: 14px;
-}
-
 .sanad-dashboard .content {
     padding-top: 18px !important;
 }
@@ -104,10 +97,6 @@ body.sanad-dashboard {
 }
 
 /* 4. Sidebar and logo */
-
-.sanad-dashboard .main-sidebar {
-    background: var(--olive-dark);
-}
 
 .sanad-dashboard .main-sidebar .brand-link {
     color: #ffffff;
@@ -142,7 +131,7 @@ body.sanad-dashboard {
 }
 
 .sanad-brand-en {
-    color: #80ded4;
+    color: var(--aqua);
 }
 
 .sanad-dashboard .sidebar > .p-3 {
@@ -175,16 +164,6 @@ body.sanad-dashboard {
     color: #ffffff !important;
 }
 
-.sanad-dashboard .sidebar .nav-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.sanad-dashboard .sidebar .nav-link p {
-    margin: 0;
-}
-
 .sanad-dashboard .sidebar .nav-icon {
     margin: 0;
     width: 1.6rem;
@@ -194,6 +173,45 @@ body.sanad-dashboard {
 
 .sanad-dashboard .nav-sidebar .nav-icon {
     font-size: 15px;
+}
+
+/* Sidebar links and icons */
+
+.sanad-dashboard .sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sanad-dashboard .sidebar .nav-link .nav-icon {
+    width: 24px;
+    min-width: 24px;
+    flex-shrink: 0;
+    margin: 0 !important;
+    font-size: 16px;
+    text-align: center;
+    line-height: 1;
+}
+
+.sanad-dashboard .sidebar .nav-link p {
+    margin: 0;
+}
+
+/* Sidebar section headings */
+
+.sanad-dashboard .nav-sidebar .sanad-nav-heading {
+    color: var(--aqua);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 12px 14px 6px;
+    margin-top: 8px;
+    border-top: 1px solid #ffffff20;
+    text-align: start;
+    list-style: none;
+}
+
+.sanad-dashboard.sidebar-collapse .sanad-nav-heading {
+    display: none;
 }
 
 /* 5. Welcome section */
@@ -296,6 +314,100 @@ body.sanad-dashboard {
     background: var(--olive);
     color: #ffffff;
 }
+
+/* Solid action buttons */
+
+.sanad-dashboard .btn-info {
+    background: var(--aqua);
+    border-color: var(--aqua);
+    color: var(--olive-dark);
+}
+
+.sanad-dashboard .btn-info:hover {
+    background: var(--aqua-dark);
+    border-color: var(--aqua-dark);
+    color: #ffffff;
+}
+
+.sanad-dashboard .btn-warning {
+    background: var(--olive);
+    border-color: var(--olive);
+    color: #ffffff;
+}
+
+.sanad-dashboard .btn-warning:hover {
+    background: var(--olive-dark);
+    border-color: var(--olive-dark);
+    color: #ffffff;
+}
+
+.sanad-dashboard .btn-danger {
+    background: #C4454D;
+    border-color: #C4454D;
+    color: #ffffff;
+}
+
+.sanad-dashboard .btn-danger:hover {
+    background: #A9323A;
+    border-color: #A9323A;
+    color: #ffffff;
+}
+
+/* Table action buttons: intentionally override outline variants inside tables */
+
+.sanad-dashboard .table .btn-outline-primary,
+.sanad-dashboard .table .btn-outline-warning,
+.sanad-dashboard .table .btn-outline-secondary {
+    background: var(--olive);
+    border-color: var(--olive);
+    color: #ffffff;
+}
+
+.sanad-dashboard .table .btn-outline-primary:hover,
+.sanad-dashboard .table .btn-outline-warning:hover,
+.sanad-dashboard .table .btn-outline-secondary:hover {
+    background: var(--olive-dark);
+    border-color: var(--olive-dark);
+    color: #ffffff;
+}
+
+.sanad-dashboard .table .btn-outline-info {
+    background: var(--aqua);
+    border-color: var(--aqua);
+    color: var(--olive-dark);
+}
+
+.sanad-dashboard .table .btn-outline-info:hover {
+    background: var(--aqua-dark);
+    border-color: var(--aqua-dark);
+    color: #ffffff;
+}
+
+.sanad-dashboard .table .btn-outline-danger {
+    background: #C4454D;
+    border-color: #C4454D;
+    color: #ffffff;
+}
+
+.sanad-dashboard .table .btn-outline-danger:hover {
+    background: #A9323A;
+    border-color: #A9323A;
+    color: #ffffff;
+}
+
+.sanad-dashboard .table .btn-outline-success {
+    background: #27864C;
+    border-color: #27864C;
+    color: #ffffff;
+}
+
+.sanad-dashboard .table .btn-outline-success:hover {
+    background: #1D693B;
+    border-color: #1D693B;
+    color: #ffffff;
+}
+
+/* Form controls */
 
 .sanad-dashboard .form-control,
 .sanad-guest input:not([type="checkbox"]) {
@@ -686,4 +798,194 @@ html[data-theme="dark"]
     .sanad-assignment-actions .btn {
         width: 100%;
     }
+}
+
+/* ===================================
+   SANAD - Card Header RTL/LTR Fix
+   =================================== */
+
+.sanad-dashboard .card-header:has(> .card-title):has(> .btn, > .card-tools) {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 12px;
+    text-align: start;
+}
+
+/* Remove inherited clearfix elements */
+
+.sanad-dashboard .card-header:has(> .card-title):has(> .btn, > .card-tools)::before,
+.sanad-dashboard .card-header:has(> .card-title):has(> .btn, > .card-tools)::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Card title */
+
+.sanad-dashboard .card-header > .card-title {
+    float: none !important;
+    margin: 0 !important;
+    text-align: start;
+}
+
+/* Header actions */
+
+.sanad-dashboard .card-header > .btn,
+.sanad-dashboard .card-header > .card-tools {
+    float: none !important;
+    margin-inline-start: auto !important;
+    margin-inline-end: 0 !important;
+    flex-shrink: 0;
+}
+
+/* Responsive header */
+
+@media (max-width: 576px) {
+    .sanad-dashboard .card-header {
+        row-gap: 10px;
+    }
+
+    .sanad-dashboard .card-header > .card-title {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+
+/* ===================================
+   SANAD - Fixed Dashboard Layout
+   Independent Scroll Areas
+   =================================== */
+
+/* Prevent full page scrolling */
+
+html:has(body.sanad-dashboard),
+body.sanad-dashboard {
+    height: 100%;
+    margin: 0;
+    overflow: hidden !important;
+}
+
+/* Dashboard wrapper */
+
+.sanad-dashboard .wrapper {
+    display: flex;
+    flex-direction: column;
+
+    height: 100vh;
+    height: 100dvh;
+
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Fixed header and footer */
+
+.sanad-dashboard .main-header,
+.sanad-dashboard .main-footer {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 1030;
+}
+
+/* Scrollable page content */
+
+.sanad-dashboard .content-wrapper {
+    background: var(--page);
+    color: var(--ink);
+    font-size: 14px;
+    flex: 1 1 0;
+    min-height: 0 !important;
+    min-width: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+}
+
+/* ===================================
+   Fixed Sidebar
+   =================================== */
+
+.sanad-dashboard .main-sidebar {
+    background: var(--olive-dark);
+    position: fixed !important;
+    top: 0;
+    bottom: 0;
+    height: 100vh !important;
+    height: 100dvh !important;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden !important;
+}
+
+/* Fixed platform name and logo */
+
+.sanad-dashboard .main-sidebar > .brand-link {
+    flex: 0 0 auto;
+}
+
+/* Sidebar internal layout */
+
+.sanad-dashboard .main-sidebar > .sidebar {
+    display: flex !important;
+    flex-direction: column;
+
+    flex: 1 1 0;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    overflow: hidden !important;
+}
+
+/* Fixed logged-in account information */
+
+.sanad-dashboard .sidebar > .p-3,
+.sanad-dashboard .sidebar > .user-panel {
+    flex: 0 0 auto;
+}
+
+/* Scrollable sidebar navigation */
+
+.sanad-dashboard .sidebar > nav {
+    flex: 1 1 0;
+    min-height: 0;
+
+    overflow-y: auto !important;
+    overflow-x: hidden;
+
+    overscroll-behavior-y: contain;
+
+    padding-bottom: 12px;
+}
+
+/* ===================================
+   Scrollbar Design
+   =================================== */
+
+.sanad-dashboard .content-wrapper,
+.sanad-dashboard .sidebar > nav {
+    scrollbar-width: thin;
+    scrollbar-color: #87977e transparent;
+}
+
+.sanad-dashboard .content-wrapper::-webkit-scrollbar,
+.sanad-dashboard .sidebar > nav::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sanad-dashboard .content-wrapper::-webkit-scrollbar-track,
+.sanad-dashboard .sidebar > nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sanad-dashboard .content-wrapper::-webkit-scrollbar-thumb,
+.sanad-dashboard .sidebar > nav::-webkit-scrollbar-thumb {
+    background: #87977e;
+    border-radius: 10px;
+}
+
+.sanad-dashboard .content-wrapper::-webkit-scrollbar-thumb:hover,
+.sanad-dashboard .sidebar > nav::-webkit-scrollbar-thumb:hover {
+    background: #647c43;
 }

@@ -1,13 +1,13 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('إضافة مستودع'))
+@section('title', __('website.add_warehouse'))
 
 @section('content')
 
 <div class="card">
 
     <div class="card-header">
-        <h3 class="card-title">{{ __('إضافة مستودع') }}</h3>
+        <h3 class="card-title">{{ __('website.add_warehouse') }}</h3>
     </div>
 
     <div class="card-body">
@@ -22,7 +22,7 @@
             ])
 
             <button type="submit" class="btn btn-primary">
-                {{ __('حفظ') }}
+                {{ __('website.save') }}
             </button>
 
             <a href="{{ route('dashboard.warehouses.index') }}"

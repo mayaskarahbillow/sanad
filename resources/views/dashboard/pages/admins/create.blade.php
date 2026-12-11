@@ -1,7 +1,7 @@
 @extends('layouts.dashboard.index')
-@section('title', __('إضافة موظف'))
+@section('title', __('website.add_employee'))
 @section('content')
-    <h1 class="h3 font-weight-bold mb-4">{{ __('إضافة موظف') }}</h1>
+    <h1 class="h3 font-weight-bold mb-4">{{ __('website.add_employee') }}</h1>
     @include('dashboard.pages.roles._messages')
     <div class="card"><div class="card-body">
         <form method="POST" action="{{ route('dashboard.admins.store') }}">

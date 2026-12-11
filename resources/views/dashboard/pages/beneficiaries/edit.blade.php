@@ -1,13 +1,13 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('تعديل مستفيد'))
+@section('title', __('website.edit_beneficiary'))
 
 @section('content')
 
 <div class="card">
 
     <div class="card-header">
-        <h3 class="card-title">{{ __('تعديل مستفيد') }}</h3>
+        <h3 class="card-title">{{ __('website.edit_beneficiary') }}</h3>
     </div>
 
     <div class="card-body">

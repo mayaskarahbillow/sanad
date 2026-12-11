@@ -1,6 +1,6 @@
 @extends('layouts.dashboard.index')
 
-@section('title', __('تفاصيل المتبرع'))
+@section('title', __('website.donor_details'))
 
 @section('content')
 
@@ -8,7 +8,7 @@
 
     <div class="card-header">
         <h3 class="card-title">
-            {{ __('تفاصيل المتبرع') }}
+            {{ __('website.donor_details') }}
         </h3>
     </div>
 
@@ -19,46 +19,46 @@
             <table class="table table-bordered">
 
                 <tr>
-                    <th>{{ __('اسم المتبرع') }}</th>
+                    <th>{{ __('website.donor_name') }}</th>
                     <td>{{ $donor->name }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('نوع المتبرع') }}</th>
+                    <th>{{ __('website.donor_type') }}</th>
                     <td>
                         {{ $donor->type === 'individual'
-                            ? __('فرد')
-                            : __('مؤسسة') }}
+                            ? __('website.individual')
+                            : __('website.organization') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('رقم الهاتف') }}</th>
+                    <th>{{ __('website.phone_number') }}</th>
                     <td>{{ $donor->phone ?? '-' }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('البريد الإلكتروني') }}</th>
+                    <th>{{ __('website.email') }}</th>
                     <td>{{ $donor->email ?? '-' }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('العنوان') }}</th>
+                    <th>{{ __('website.address') }}</th>
                     <td>{{ $donor->address ?? '-' }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('الملاحظات') }}</th>
+                    <th>{{ __('website.notes') }}</th>
                     <td>{{ $donor->notes ?? '-' }}</td>
                 </tr>
 
                 <tr>
-                    <th>{{ __('الحالة') }}</th>
+                    <th>{{ __('website.status') }}</th>
                     <td>
                         <span class="badge {{ $donor->is_active ? 'badge-success' : 'badge-secondary' }}">
                             {{ $donor->is_active
-                                ? __('فعال')
-                                : __('غير فعال') }}
+                                ? __('website.active_2')
+                                : __('website.inactive_2') }}
                         </span>
                     </td>
                 </tr>
@@ -84,7 +84,7 @@
         @can('donors.update')
             <a href="{{ route('dashboard.donors.edit', $donor) }}"
                class="btn btn-warning">
-                {{ __('تعديل') }}
+                {{ __('website.edit') }}
             </a>
         @endcan
 

@@ -1,11 +1,29 @@
 @php
-    $groups = ['dashboard'=>'لوحة التحكم','roles'=>'الأدوار','admins'=>'الموظفون','projects'=>'المشاريع','categories'=>'التصنيفات','beneficiaries'=>'المستفيدون','aid_requests'=>'طلبات المساعدة','donors'=>'المتبرعون','donations'=>'التبرعات','warehouses'=>'المستودعات','inventory'=>'المخزون','distributions'=>'التوزيع','reports'=>'التقارير','logs'=>'سجل النشاطات'];
+    $groups = [
+        'dashboard' => 'لوحة التحكم',
+        'roles' => 'الأدوار',
+        'admins' => 'الموظفون',
+        'projects' => 'المشاريع',
+        'categories' => 'التصنيفات',
+        'project_categories' => 'تصنيفات المشاريع',
+        'beneficiaries' => 'المستفيدون',
+        'family_members' => 'أفراد الأسرة',
+        'documents' => 'الوثائق',
+        'aid_requests' => 'طلبات المساعدة',
+        'donors' => 'المتبرعون',
+        'donations' => 'التبرعات',
+        'warehouses' => 'المستودعات',
+        'inventory' => 'المخزون',
+        'distributions' => 'التوزيع',
+        'reports' => 'التقارير',
+        'logs' => 'سجل النشاطات',
+    ];
 @endphp
 <div class="card mb-3"><div class="card-body">
-    <label for="name">{{ __('اسم الدور') }}</label>
+    <label for="name">{{ __('website.role_name') }}</label>
     <input id="name" name="name" class="form-control" value="{{ old('name', $role->name ?? '') }}" maxlength="255" required>
 </div></div>
-<p class="text-muted">{{ __('حدّد الصلاحيات التي تريد منحها أو منعها لهذا الدور. اختيار غير محدد يترك القرار للأدوار الأخرى.') }}</p>
+<p class="text-muted">{{ __('website.choose_which_permissions_to_grant_or_deny_unspecified_leaves_the_decis') }}</p>
 @foreach($grouped as $group => $abilities)
     <div class="card mb-3">
         <div class="card-header font-weight-bold">{{ __($groups[$group] ?? $group) }}</div>
@@ -25,6 +43,6 @@
     </div>
 @endforeach
 <div class="d-flex flex-wrap" style="gap:10px;">
-    <button type="submit" class="btn btn-primary">{{ __('حفظ الدور') }}</button>
-    <a href="{{ route('dashboard.roles.index') }}" class="btn btn-outline-primary">{{ __('إلغاء') }}</a>
+    <button type="submit" class="btn btn-primary">{{ __('website.save_role') }}</button>
+    <a href="{{ route('dashboard.roles.index') }}" class="btn btn-outline-primary">{{ __('website.cancel') }}</a>
 </div>
